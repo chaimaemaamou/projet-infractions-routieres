@@ -1,0 +1,12 @@
+{
+  "feux_vehicules_detection": {
+    "train": 426,
+    "valid": 91,
+    "test": 91
+  },
+  "contresens": {
+    "train": 414,
+    "valid": 97,
+    "test": 97
+  }
+}

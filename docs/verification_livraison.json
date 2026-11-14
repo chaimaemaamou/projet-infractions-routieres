@@ -1,0 +1,52 @@
+{
+  "tests": "OK",
+  "datasets": {
+    "feux_vehicules_detection": {
+      "images": 608,
+      "objets": 3412,
+      "statut": "OK"
+    },
+    "contresens": {
+      "images": 608,
+      "objets": 4955,
+      "statut": "OK"
+    }
+  },
+  "videos": [
+    {
+      "fichier": "dataset/red_light/videos/red_light_01.mp4",
+      "images_fournies": 83,
+      "statut": "OK"
+    },
+    {
+      "fichier": "dataset/red_light/videos/red_light_02.mp4",
+      "images_fournies": 178,
+      "statut": "OK"
+    },
+    {
+      "fichier": "dataset/red_light/videos/red_light_03.mp4",
+      "images_fournies": 956,
+      "statut": "OK"
+    },
+    {
+      "fichier": "dataset/wrong_way/videos/wrong_way_01.mp4",
+      "images_fournies": 582,
+      "statut": "OK"
+    },
+    {
+      "fichier": "dataset/wrong_way/videos/wrong_way_02.mp4",
+      "images_fournies": 586,
+      "statut": "OK"
+    },
+    {
+      "fichier": "dataset/wrong_way/videos/wrong_way_03.mp4",
+      "images_fournies": 578,
+      "statut": "OK"
+    },
+    {
+      "fichier": "output/demo_6_videos.mp4",
+      "images_fournies": 2967,
+      "statut": "OK"
+    }
+  ]
+}

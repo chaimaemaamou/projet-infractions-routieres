@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+datasets/
+dataset/
+video/
+output/
+*.zip
+*.tar.gz
