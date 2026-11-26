@@ -1,46 +1,139 @@
 
 import cv2
-from ultralytics import YOLO
+import numpy as np
+
 from collections import defaultdict, deque
+from types import SimpleNamespace
+from ultralytics.trackers.byte_tracker import BYTETracker
+from ultralytics.engine.results import Boxes
 
 
 class VehicleTracker:
-    def __init__(self, model_path):
-        self.model = YOLO(model_path)
-        self.trajectoires = defaultdict(lambda: deque(maxlen=30))
 
-    def process_frame(self, frame):
-        results = self.model.track(
-            frame,
-            persist=True,
-            tracker="bytetrack.yaml",
-            classes=[2, 3, 5, 7],
-            verbose=False
+    def __init__(self):
+
+        args = SimpleNamespace(
+            track_high_thresh=0.25,
+            track_low_thresh=0.1,
+            new_track_thresh=0.25,
+            track_buffer=30,
+            match_thresh=0.8,
+            fuse_score=True
         )
 
-        resultat = results[0]
-        annotated_frame = resultat.plot()
+        self.tracker = BYTETracker(args)
 
-        if resultat.boxes is not None and resultat.boxes.id is not None:
-            boxes = resultat.boxes.xyxy.cpu().numpy()
-            ids = resultat.boxes.id.int().cpu().tolist()
+        self.trajectoires = defaultdict(
+            lambda: deque(maxlen=30)
+        )
 
-            for box, track_id in zip(boxes, ids):
-                x1, y1, x2, y2 = box
+    def process_frame(self, frame, result):
 
-                cx = int((x1 + x2) / 2)
-                cy = int(y2)
+        # Recuperer les detections de M2
+        detections = result["detections"]
 
-                self.trajectoires[track_id].append((cx, cy))
-                points = list(self.trajectoires[track_id])
+        # Convertir les detections au format ByteTrack
+        rows = []
 
-                for i in range(1, len(points)):
-                    cv2.line(
-                        annotated_frame,
-                        points[i - 1],
-                        points[i],
-                        (0, 255, 0),
-                        2
-                    )
+        for detection in detections:
 
-        return annotated_frame
+            x1, y1, x2, y2 = detection["bbox"]
+
+            rows.append([
+                x1, y1, x2, y2,
+                detection["confidence"],
+                detection["class_id"]
+            ])
+
+        boxes_array = np.array(
+            rows, dtype=np.float32
+        ).reshape(-1, 6)
+
+        boxes = Boxes(
+            boxes_array,
+            orig_shape=frame.shape[:2]
+        )
+
+        # Tracking sans nouvelle detection YOLO
+        tracks = self.tracker.update(boxes, frame)
+
+        annotated_frame = frame.copy()
+
+        tracked_vehicles = []
+
+        for track in tracks:
+
+            x1, y1, x2, y2 = map(int, track[:4])
+
+            track_id = int(track[4])
+            confidence = float(track[5])
+            class_id = int(track[6])
+            detection_index = int(track[7])
+
+            class_name = detections[
+                detection_index
+            ]["class_name"]
+
+            # Centre inferieur du vehicule
+            cx = int((x1 + x2) / 2)
+            cy = y2
+
+            # Historique des positions
+            self.trajectoires[track_id].append(
+                (cx, cy)
+            )
+
+            # Dessiner le rectangle
+            cv2.rectangle(
+                annotated_frame,
+                (x1, y1),
+                (x2, y2),
+                (255, 0, 0),
+                2
+            )
+
+            # Afficher ID et classe
+            label = (
+                f"ID:{track_id} "
+                f"{class_name} {confidence:.2f}"
+            )
+
+            cv2.putText(
+                annotated_frame,
+                label,
+                (x1, max(15, y1 - 10)),
+                cv2.FONT_HERSHEY_SIMPLEX,
+                0.5,
+                (255, 0, 0),
+                2
+            )
+
+            # Dessiner la trajectoire
+            points = list(
+                self.trajectoires[track_id]
+            )
+
+            for i in range(1, len(points)):
+
+                cv2.line(
+                    annotated_frame,
+                    points[i - 1],
+                    points[i],
+                    (0, 255, 0),
+                    2
+                )
+
+            # Informations pour les futures infractions
+            tracked_vehicles.append({
+                "track_id": track_id,
+                "class_id": class_id,
+                "class_name": class_name,
+                "confidence": confidence,
+                "bbox": [x1, y1, x2, y2],
+                "position": [cx, cy],
+                "trajectory": [
+                    list(p) for p in points
+                ]
+            })
+
+        return annotated_frame, tracked_vehicles
