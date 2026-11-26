@@ -15,7 +15,7 @@ CHAMPS_OBLIGATOIRES = {"event_id", "camera_id", "track_id",
 
 class AlertSender:
     def __init__(self, broker="localhost", port=1883,
-                 topic="alerts/infractions"):
+                 topic="edge/infractions/alerts"):
         self.topic = topic
         self._en_attente = {}          # mid -> event_id
         self._lock = threading.Lock()

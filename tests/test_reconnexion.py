@@ -2,7 +2,7 @@ import time
 from datetime import datetime, timezone
 from src.alert_sender import AlertSender
 
-sender = AlertSender(broker="192.168.1.7")
+sender = AlertSender()
 time.sleep(1)
 
 compteur = 1
