@@ -1,3 +1,4 @@
+from src.tracking import VehicleTracker
 import argparse
 import cv2
 
@@ -26,6 +27,7 @@ def main():
     parser.add_argument("--max-fps", type=float, default=10)
     parser.add_argument("--no-display", action="store_true")
     args = parser.parse_args()
+    tracker = VehicleTracker("../yolo11n.pt")
 
     source = args.camera if args.camera is not None else args.source
 
@@ -35,9 +37,13 @@ def main():
             while True:
                 data = reader.read()
                 if data is None:
+                    if not args.no_display:
+                        print("Fin de la vidéo. Appuie sur une touche pour fermer.")
+                        cv2.waitKey(0)
                     break
 
                 packet = prepare_for_m2(data, args.width, args.height)
+                annotated_frame = tracker.process_frame(packet["frame"])
                 # M2 recevra ce paquet ; aucun modèle IA n'est lancé ici.
                 print(
                     "Frame:", packet["frame_id"],
@@ -48,8 +54,8 @@ def main():
                 )
 
                 if not args.no_display:
-                    cv2.imshow("M1 - Video Acquisition", packet["frame"])
-                    if cv2.waitKey(1) & 0xFF == ord("q"):
+                    cv2.imshow("M1 + M3 - Tracking", annotated_frame)
+                    if cv2.waitKey(100) & 0xFF == ord("q"):
                         break
     finally:
         if not args.no_display:
