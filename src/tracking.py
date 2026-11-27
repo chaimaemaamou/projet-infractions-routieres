@@ -10,15 +10,35 @@ from ultralytics.engine.results import Boxes
 
 class VehicleTracker:
 
-    def __init__(self):
+    def __init__(
+        self,
+        track_high_thresh=0.25,
+        track_low_thresh=0.10,
+        new_track_thresh=0.25,
+        track_buffer=30,
+        match_thresh=0.80,
+        fuse_score=True
+    ):
+
+        if not 0 <= track_low_thresh < track_high_thresh <= 1:
+            raise ValueError("Seuils de tracking invalides")
+
+        if not 0 <= new_track_thresh <= 1:
+            raise ValueError("Seuil de nouvelle piste invalide")
+
+        if track_buffer < 1:
+            raise ValueError("Buffer de tracking invalide")
+
+        if not 0 < match_thresh <= 1:
+            raise ValueError("Seuil d'association invalide")
 
         args = SimpleNamespace(
-            track_high_thresh=0.25,
-            track_low_thresh=0.1,
-            new_track_thresh=0.25,
-            track_buffer=30,
-            match_thresh=0.8,
-            fuse_score=True
+            track_high_thresh=track_high_thresh,
+            track_low_thresh=track_low_thresh,
+            new_track_thresh=new_track_thresh,
+            track_buffer=track_buffer,
+            match_thresh=match_thresh,
+            fuse_score=fuse_score
         )
 
         self.tracker = BYTETracker(args)
@@ -46,7 +66,8 @@ class VehicleTracker:
             ])
 
         boxes_array = np.array(
-            rows, dtype=np.float32
+            rows,
+            dtype=np.float32
         ).reshape(-1, 6)
 
         boxes = Boxes(
@@ -55,7 +76,10 @@ class VehicleTracker:
         )
 
         # Tracking sans nouvelle detection YOLO
-        tracks = self.tracker.update(boxes, frame)
+        tracks = self.tracker.update(
+            boxes,
+            frame
+        )
 
         annotated_frame = frame.copy()
 
@@ -63,7 +87,10 @@ class VehicleTracker:
 
         for track in tracks:
 
-            x1, y1, x2, y2 = map(int, track[:4])
+            x1, y1, x2, y2 = map(
+                int,
+                track[:4]
+            )
 
             track_id = int(track[4])
             confidence = float(track[5])
@@ -105,7 +132,7 @@ class VehicleTracker:
                 cv2.FONT_HERSHEY_SIMPLEX,
                 0.5,
                 (255, 0, 0),
-                2
+                1
             )
 
             # Dessiner la trajectoire
@@ -123,7 +150,7 @@ class VehicleTracker:
                     2
                 )
 
-            # Informations pour les futures infractions
+            # Informations pour les infractions
             tracked_vehicles.append({
                 "track_id": track_id,
                 "class_id": class_id,
