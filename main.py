@@ -5,32 +5,34 @@ import cv2
 
 from src.video_reader import VideoReader
 from src.preprocessing import letterbox_frame
+
 from detection.detector import VehicleDetector
 from src.tracking import VehicleTracker
+
 from src.infractions.wrong_way import WrongWayDetector
+from src.infractions.red_light import RedLightDetector
+from src.infractions.traffic_light import TrafficLightDetector
 
 
 def prepare_for_m2(data, width, height):
 
-    packet = data.copy()
-
-    frame, transform = letterbox_frame(
+    frame, metadata = letterbox_frame(
         data["frame"], width, height
     )
+
+    packet = data.copy()
 
     packet["frame"] = frame
     packet["width"] = width
     packet["height"] = height
-    packet["preprocessing"] = transform
+    packet["preprocessing"] = metadata
 
     return packet
 
 
 def main():
 
-    parser = argparse.ArgumentParser(
-        description="Pipeline M1 + M2 + M3"
-    )
+    parser = argparse.ArgumentParser()
 
     parser.add_argument(
         "--source",
@@ -46,9 +48,10 @@ def main():
     )
 
     parser.add_argument(
-        "--max-fps", type=float, default=30
+        "--max-fps", type=int, default=30
     )
 
+    # Arguments du contresens
     parser.add_argument(
         "--wrong-way", action="store_true"
     )
@@ -67,12 +70,54 @@ def main():
         default=None
     )
 
+    # Arguments du feu rouge
+    parser.add_argument(
+        "--red-light", action="store_true"
+    )
+
+    parser.add_argument(
+        "--light-a",
+        nargs=4,
+        type=int,
+        default=None
+    )
+
+    parser.add_argument(
+        "--light-b",
+        nargs=4,
+        type=int,
+        default=None
+    )
+
+    parser.add_argument(
+        "--stop-line",
+        nargs=4,
+        type=int,
+        default=None
+    )
+
+    parser.add_argument(
+        "--end-seconds",
+        type=float,
+        default=None
+    )
+
     args = parser.parse_args()
 
-    # ==========================================
-    # M2 : Detection des vehicules avec YOLO26n
-    # ==========================================
+    if args.red_light:
 
+        if not all([
+            args.light_a,
+            args.light_b,
+            args.stop_line,
+            args.end_seconds
+        ]):
+            parser.error(
+                "Le feu rouge necessite --light-a, "
+                "--light-b, --stop-line et --end-seconds"
+            )
+
+    # Initialisation M2
     detector = VehicleDetector(
         "yolo26n.pt",
         confidence=0.25,
@@ -80,45 +125,61 @@ def main():
         image_size=640
     )
 
-    # ==========================================
-    # M3 : Tracking ByteTrack
-    # ==========================================
-
+    # Initialisation M3
     tracker = VehicleTracker()
 
-    # ==========================================
-    # M3 : Detection du sens interdit
-    # ==========================================
+    wrong_way_detector = None
+    traffic_light_detector = None
+    red_light_detector = None
 
-    wrong_way_detector = WrongWayDetector(
-        allowed_direction=args.direction,
-        min_displacement=50,
-        min_points=10,
-        confirmation_frames=5,
-        roi=args.roi
-    ) if args.wrong_way else None
+    # Initialisation du contresens
+    if args.wrong_way:
+
+        wrong_way_detector = WrongWayDetector(
+            allowed_direction=args.direction,
+            min_displacement=50,
+            min_points=10,
+            confirmation_frames=5,
+            roi=args.roi
+        )
+
+    # Initialisation du feu rouge
+    if args.red_light:
+
+        traffic_light_detector = TrafficLightDetector(
+            rois={
+                "Feu A": tuple(args.light_a),
+                "Feu B": tuple(args.light_b)
+            }
+        )
+
+        x1, y1, x2, y2 = args.stop_line
+
+        stop_line = (
+            (x1, y1),
+            (x2, y2)
+        )
+
+        red_light_detector = RedLightDetector(
+            stop_line=stop_line
+        )
 
     wrong_way_ids = set()
+    red_light_ids = set()
 
-    total_infractions = 0
+    total_wrong_way = 0
+    total_red_light = 0
 
     window_name = "M1 + M2 + M3 - Infractions"
 
-    print("Demarrage du pipeline M1 + M2 + M3")
-
     try:
 
-        # Creation d'une fenetre redimensionnable
         cv2.namedWindow(
             window_name,
             cv2.WINDOW_NORMAL | cv2.WINDOW_KEEPRATIO
         )
 
-        cv2.resizeWindow(
-            window_name,
-            960,
-            540
-        )
+        cv2.resizeWindow(window_name, 960, 540)
 
         with VideoReader(
             source=args.source,
@@ -127,83 +188,116 @@ def main():
 
             while True:
 
-                # ==============================
-                # M1 : Acquisition video
-                # ==============================
-
                 data = reader.read()
 
                 if data is None:
-                    print("Fin de la video")
                     break
 
-                # ==============================
-                # M1 : Pretraitement
-                # ==============================
+                frame = data["frame"]
 
+                if args.end_seconds is not None:
+
+                    video_ms = data.get(
+                        "video_timestamp_ms"
+                    )
+
+                    if video_ms is None:
+                        raise RuntimeError(
+                            "Timestamp video indisponible"
+                        )
+
+                    if video_ms >= args.end_seconds * 1000:
+                        break
+
+                # M1 vers M2
                 packet = prepare_for_m2(
                     data,
                     args.width,
                     args.height
                 )
 
-                # ==============================
-                # M2 : Detection YOLO26n
-                # ==============================
-
+                # Detection des vehicules
                 result = detector.detect(packet)
 
-                # ==============================
-                # M3 : Tracking ByteTrack
-                # ==============================
-
+                # Tracking des vehicules
                 annotated_frame, tracked_vehicles = (
-                    tracker.process_frame(
-                        data["frame"],
-                        result
-                    )
+                    tracker.process_frame(frame, result)
                 )
 
-                # ==============================
-                # M3 : Detection des infractions
-                # ==============================
-
                 infractions = []
+                light_states = {}
 
+                # Detection du contresens
                 if wrong_way_detector is not None:
 
-                    infractions = (
+                    wrong_way_events = (
                         wrong_way_detector.detect(
                             tracked_vehicles
                         )
                     )
 
-                # Traitement des nouvelles infractions
+                    infractions.extend(wrong_way_events)
 
+                # Detection du feu rouge
+                if red_light_detector is not None:
+
+                    light_states = (
+                        traffic_light_detector.detect(frame)
+                    )
+
+                    red_light_events = (
+                        red_light_detector.detect(
+                            tracked_vehicles,
+                            light_states
+                        )
+                    )
+
+                    infractions.extend(red_light_events)
+
+                    traffic_light_detector.draw(
+                        annotated_frame,
+                        light_states
+                    )
+
+                    x1, y1, x2, y2 = args.stop_line
+
+                    cv2.line(
+                        annotated_frame,
+                        (x1, y1),
+                        (x2, y2),
+                        (0, 255, 255),
+                        2
+                    )
+
+                # Traitement des infractions
                 for infraction in infractions:
 
                     track_id = infraction["track_id"]
 
-                    wrong_way_ids.add(track_id)
+                    if infraction["type"] == "wrong_way":
 
-                    total_infractions += 1
+                        wrong_way_ids.add(track_id)
+                        total_wrong_way += 1
 
-                    # Informations temporelles
+                    elif infraction["type"] == "red_light":
 
-                    infraction["camera_id"] = (
-                        result["camera_id"]
+                        red_light_ids.add(track_id)
+                        total_red_light += 1
+
+                    infraction["camera_id"] = result.get(
+                        "camera_id"
                     )
 
-                    infraction["frame_id"] = (
-                        result["frame_id"]
+                    infraction["frame_id"] = result.get(
+                        "frame_id"
                     )
 
-                    infraction["timestamp"] = (
-                        result["timestamp"]
+                    infraction["timestamp"] = result.get(
+                        "timestamp"
                     )
 
                     infraction["video_timestamp_ms"] = (
-                        result["video_timestamp_ms"]
+                        result.get("video_timestamp_ms")
                     )
 
                     print(
@@ -211,41 +305,44 @@ def main():
                         json.dumps(infraction)
                     )
 
-                # ==============================
-                # Affichage des vehicules signales
-                # ==============================
-
+                # Affichage des vehicules en infraction
                 for vehicle in tracked_vehicles:
 
                     track_id = vehicle["track_id"]
 
+                    labels = []
+
                     if track_id in wrong_way_ids:
+                        labels.append("WRONG WAY")
 
-                        x1, y1, x2, y2 = vehicle["bbox"]
+                    if track_id in red_light_ids:
+                        labels.append("RED LIGHT")
 
-                        cv2.rectangle(
-                            annotated_frame,
-                            (x1, y1),
-                            (x2, y2),
-                            (0, 0, 255),
-                            4
-                        )
+                    if not labels:
+                        continue
 
-                        cv2.putText(
-                            annotated_frame,
-                            f"ID:{track_id} WRONG WAY",
-                            (x1, max(25, y1 - 25)),
-                            cv2.FONT_HERSHEY_SIMPLEX,
-                            0.8,
-                            (0, 0, 255),
-                            2
-                        )
+                    x1, y1, x2, y2 = vehicle["bbox"]
 
-                # ==============================
-                # Affichage de la zone ROI
-                # ==============================
+                    cv2.rectangle(
+                        annotated_frame,
+                        (x1, y1),
+                        (x2, y2),
+                        (0, 0, 255),
+                        4
+                    )
 
-                if args.wrong_way and args.roi is not None:
+                    cv2.putText(
+                        annotated_frame,
+                        f"ID:{track_id} " + " + ".join(labels),
+                        (x1, max(25, y1 - 10)),
+                        cv2.FONT_HERSHEY_SIMPLEX,
+                        0.7,
+                        (0, 0, 255),
+                        2
+                    )
+
+                # Affichage ROI du contresens
+                if args.wrong_way and args.roi:
 
                     x1, y1, x2, y2 = args.roi
 
@@ -254,38 +351,18 @@ def main():
                         (x1, y1),
                         (x2, y2),
                         (0, 255, 255),
-                        3
-                    )
-
-                    cv2.putText(
-                        annotated_frame,
-                        "ZONE SURVEILLEE",
-                        (x1, max(25, y1 - 10)),
-                        cv2.FONT_HERSHEY_SIMPLEX,
-                        0.8,
-                        (0, 255, 255),
                         2
                     )
 
-                # ==============================
-                # Informations dans le terminal
-                # ==============================
-
+                # Informations terminal
                 print(
-                    f"Frame: {result['frame_id']} "
-                    f"| Detections M2: "
-                    f"{len(result['detections'])} "
-                    f"| Vehicules suivis M3: "
-                    f"{len(tracked_vehicles)} "
-                    f"| Nouvelles infractions: "
-                    f"{len(infractions)} "
-                    f"| Total: {total_infractions}"
+                    f"Frame {result.get('frame_id')} | "
+                    f"M2: {len(result['detections'])} | "
+                    f"M3: {len(tracked_vehicles)} | "
+                    f"Feux: {light_states}"
                 )
 
-                # ==============================
                 # Redimensionnement de l'affichage
-                # ==============================
-
                 h, w = annotated_frame.shape[:2]
 
                 scale = min(
@@ -294,51 +371,69 @@ def main():
                     1.0
                 )
 
-                display_frame = cv2.resize(
+                display = cv2.resize(
                     annotated_frame,
-                    (
-                        max(1, int(w * scale)),
-                        max(1, int(h * scale))
-                    ),
+                    (int(w * scale), int(h * scale)),
                     interpolation=cv2.INTER_AREA
                 )
 
-                # ==============================
-                # Affichage du compteur
-                # ==============================
-
+                # Compteurs
                 cv2.putText(
-                    display_frame,
-                    f"Infractions: {total_infractions}",
+                    display,
+                    f"Contresens: {total_wrong_way}",
                     (15, 30),
                     cv2.FONT_HERSHEY_SIMPLEX,
-                    0.8,
+                    0.7,
                     (0, 0, 255),
                     2
                 )
 
-                # Affichage de la video
-
-                cv2.imshow(
-                    window_name,
-                    display_frame
+                cv2.putText(
+                    display,
+                    f"Feu rouge: {total_red_light}",
+                    (15, 60),
+                    cv2.FONT_HERSHEY_SIMPLEX,
+                    0.7,
+                    (0, 0, 255),
+                    2
                 )
 
-                # Appuyer sur Q pour quitter
+                for index, (name, state) in enumerate(
+                    light_states.items()
+                ):
+
+                    colors = {
+                        "red": (0, 0, 255),
+                        "green": (0, 255, 0),
+                        "yellow": (0, 255, 255),
+                        "unknown": (180, 180, 180)
+                    }
+
+                    cv2.putText(
+                        display,
+                        f"{name}: {state.upper()}",
+                        (15, 90 + index * 25),
+                        cv2.FONT_HERSHEY_SIMPLEX,
+                        0.6,
+                        colors[state],
+                        2
+                    )
+
+                cv2.imshow(window_name, display)
 
                 if cv2.waitKey(100) & 0xFF == ord("q"):
-                    print("Arret manuel")
                     break
 
     finally:
 
         cv2.destroyAllWindows()
 
-        print("Pipeline termine")
-
+        print("\n===== BILAN M3 =====")
+        print("Contresens :", total_wrong_way)
+        print("Feux rouges :", total_red_light)
         print(
-            "Total des infractions potentielles :",
-            total_infractions
+            "Total infractions :",
+            total_wrong_way + total_red_light
         )
 
 
