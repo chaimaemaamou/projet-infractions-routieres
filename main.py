@@ -34,6 +34,7 @@ def main():
 
     parser = argparse.ArgumentParser()
 
+    # Parametres generaux
     parser.add_argument(
         "--source",
         default="video/test_video.avi"
@@ -51,7 +52,20 @@ def main():
         "--max-fps", type=int, default=30
     )
 
-    # Arguments du contresens
+    # Parametres YOLO configurables
+    parser.add_argument(
+        "--confidence",
+        type=float,
+        default=0.25
+    )
+
+    parser.add_argument(
+        "--image-size",
+        type=int,
+        default=640
+    )
+
+    # Parametres du contresens
     parser.add_argument(
         "--wrong-way", action="store_true"
     )
@@ -70,7 +84,7 @@ def main():
         default=None
     )
 
-    # Arguments du feu rouge
+    # Parametres du feu rouge
     parser.add_argument(
         "--red-light", action="store_true"
     )
@@ -104,6 +118,23 @@ def main():
 
     args = parser.parse_args()
 
+    # Verification des parametres
+    if not 0 < args.confidence <= 1:
+        parser.error(
+            "--confidence doit etre compris entre 0 et 1"
+        )
+
+    if args.image_size <= 0 or args.image_size % 32 != 0:
+        parser.error(
+            "--image-size doit etre un multiple positif de 32"
+        )
+
+    if args.end_seconds is not None:
+        if args.end_seconds <= 0:
+            parser.error(
+                "--end-seconds doit etre positif"
+            )
+
     if args.red_light:
 
         if not all([
@@ -117,12 +148,21 @@ def main():
                 "--light-b, --stop-line et --end-seconds"
             )
 
+    print("\n===== CONFIGURATION M3 =====")
+    print("Source :", args.source)
+    print("Confiance YOLO :", args.confidence)
+    print("Taille inference :", args.image_size)
+    print("FPS maximum :", args.max_fps)
+    print("Contresens active :", args.wrong_way)
+    print("Feu rouge active :", args.red_light)
+    print("============================\n")
+
     # Initialisation M2
     detector = VehicleDetector(
         "yolo26n.pt",
-        confidence=0.25,
+        confidence=args.confidence,
         device="cpu",
-        image_size=640
+        image_size=args.image_size
     )
 
     # Initialisation M3
@@ -195,6 +235,7 @@ def main():
 
                 frame = data["frame"]
 
+                # Limitation de la duree du test
                 if args.end_seconds is not None:
 
                     video_ms = data.get(
@@ -209,7 +250,7 @@ def main():
                     if video_ms >= args.end_seconds * 1000:
                         break
 
-                # M1 vers M2
+                # Preparation M1 vers M2
                 packet = prepare_for_m2(
                     data,
                     args.width,
@@ -354,7 +395,7 @@ def main():
                         2
                     )
 
-                # Informations terminal
+                # Informations dans le terminal
                 print(
                     f"Frame {result.get('frame_id')} | "
                     f"M2: {len(result['detections'])} | "
@@ -377,7 +418,7 @@ def main():
                     interpolation=cv2.INTER_AREA
                 )
 
-                # Compteurs
+                # Compteur du contresens
                 cv2.putText(
                     display,
                     f"Contresens: {total_wrong_way}",
@@ -388,6 +429,7 @@ def main():
                     2
                 )
 
+                # Compteur du feu rouge
                 cv2.putText(
                     display,
                     f"Feu rouge: {total_red_light}",
@@ -398,6 +440,7 @@ def main():
                     2
                 )
 
+                # Affichage de l'etat des feux
                 for index, (name, state) in enumerate(
                     light_states.items()
                 ):
