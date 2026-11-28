@@ -27,3 +27,16 @@ class AutoCalibrationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/'config.json'; p.write_text(json.dumps(build_config('test',200,220,estimate_lanes(self.tracks(),200,220))))
             self.assertTrue(load_scene_config(p)['wrong_way']['enabled'])
+    def test_perspective(self):
+        tracks = {}
+        for i in range(10):
+            ys = range(40,200,10) if i<5 else range(190,30,-10)
+            tracks[i] = [(100 + (-1 if i<5 else 1)*(.20*y+10) + (i%5-2)*(.025*y+1), y) for y in ys]
+        lanes = estimate_lanes(tracks,200,220)
+        self.assertEqual(len(lanes),2)
+        import cv2
+        import numpy as np
+        for lane in lanes:
+            p=sorted(lane['polygon'],key=lambda p:p[1])
+            self.assertGreater(abs(p[2][0]-p[3][0]),abs(p[0][0]-p[1][0]))
+        self.assertEqual(cv2.intersectConvexConvex(*[np.array(l['polygon'],np.float32) for l in lanes])[0],0)

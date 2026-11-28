@@ -6,7 +6,7 @@ from src.scene_config import load_scene_config
 
 
 def build_config(scene_id, width, height, lanes, confidence=.15, image_size=960, fps=15):
-    return {'scene_id':scene_id,'camera_id':'camera_01','resolution':{'width':width,'height':height},'detection':{'confidence':confidence,'image_size':image_size,'max_fps':fps,'tracking_profile':'sensitive'},'wrong_way':{'enabled':True,'min_displacement':None,'min_points':5,'confirmation_frames':3,'direction_threshold':-.75,'lanes':lanes},'red_light':{'enabled':False}}
+    return {'scene_id':scene_id,'camera_id':'camera_01','resolution':{'width':width,'height':height},'detection':{'confidence':confidence,'image_size':image_size,'max_fps':fps,'tracking_profile':'sensitive'},'wrong_way':{'enabled':True,'min_displacement':None,'min_points':3,'confirmation_frames':1,'direction_threshold':-.60,'lanes':lanes},'red_light':{'enabled':False}}
 
 
 def main():
