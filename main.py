@@ -1,10 +1,11 @@
-
 import argparse
 import json
 import cv2
+import numpy as np
 
 from src.video_reader import VideoReader
 from src.preprocessing import letterbox_frame
+from src.adaptive_thresholds import adaptive_displacement
 
 from detection.detector import VehicleDetector
 from src.tracking import VehicleTracker
@@ -21,7 +22,6 @@ def prepare_for_m2(data, width, height):
     )
 
     packet = data.copy()
-
     packet["frame"] = frame
     packet["width"] = width
     packet["height"] = height
@@ -34,7 +34,10 @@ def main():
 
     parser = argparse.ArgumentParser()
 
-    # Parametres generaux
+    # ==========================================
+    # PARAMETRES GENERAUX
+    # ==========================================
+
     parser.add_argument(
         "--source",
         default="video/test_video.avi"
@@ -52,20 +55,36 @@ def main():
         "--max-fps", type=int, default=30
     )
 
-    # Parametres YOLO configurables
     parser.add_argument(
-        "--confidence",
-        type=float,
-        default=0.25
+        "--end-seconds", type=float, default=None
+    )
+
+    # ==========================================
+    # PARAMETRES YOLO
+    # ==========================================
+
+    parser.add_argument(
+        "--confidence", type=float, default=0.25
     )
 
     parser.add_argument(
-        "--image-size",
-        type=int,
-        default=640
+        "--image-size", type=int, default=640
     )
 
-    # Parametres du contresens
+    # ==========================================
+    # PARAMETRES BYTETRACK
+    # ==========================================
+
+    parser.add_argument(
+        "--tracking-profile",
+        choices=["standard", "sensitive"],
+        default="standard"
+    )
+
+    # ==========================================
+    # PARAMETRES DU CONTRESENS
+    # ==========================================
+
     parser.add_argument(
         "--wrong-way", action="store_true"
     )
@@ -84,7 +103,41 @@ def main():
         default=None
     )
 
-    # Parametres du feu rouge
+    parser.add_argument(
+        "--roi-polygon",
+        nargs="+",
+        type=int,
+        default=None
+    )
+
+    parser.add_argument(
+        "--min-displacement",
+        type=float,
+        default=None
+    )
+
+    parser.add_argument(
+        "--min-points",
+        type=int,
+        default=10
+    )
+
+    parser.add_argument(
+        "--confirmation-frames",
+        type=int,
+        default=5
+    )
+
+    parser.add_argument(
+        "--direction-threshold",
+        type=float,
+        default=-0.75
+    )
+
+    # ==========================================
+    # PARAMETRES DU FEU ROUGE
+    # ==========================================
+
     parser.add_argument(
         "--red-light", action="store_true"
     )
@@ -110,30 +163,58 @@ def main():
         default=None
     )
 
-    parser.add_argument(
-        "--end-seconds",
-        type=float,
-        default=None
-    )
-
     args = parser.parse_args()
 
-    # Verification des parametres
+    # ==========================================
+    # VALIDATION DES PARAMETRES
+    # ==========================================
+
     if not 0 < args.confidence <= 1:
-        parser.error(
-            "--confidence doit etre compris entre 0 et 1"
-        )
+        parser.error("Confiance YOLO invalide")
 
     if args.image_size <= 0 or args.image_size % 32 != 0:
         parser.error(
             "--image-size doit etre un multiple positif de 32"
         )
 
-    if args.end_seconds is not None:
-        if args.end_seconds <= 0:
+    if min(args.width, args.height, args.max_fps) <= 0:
+        parser.error("Dimensions ou FPS invalides")
+
+    if args.end_seconds is not None and args.end_seconds <= 0:
+        parser.error("Duree invalide")
+
+    if args.min_displacement is not None:
+        if args.min_displacement <= 0:
+            parser.error("Deplacement minimal invalide")
+
+    if not 2 <= args.min_points <= 30:
+        parser.error("--min-points doit etre entre 2 et 30")
+
+    if args.confirmation_frames < 1:
+        parser.error("Confirmation invalide")
+
+    if not -1 < args.direction_threshold < 0:
+        parser.error("Seuil de direction invalide")
+
+    if args.roi is not None and args.roi_polygon is not None:
+        parser.error("Utiliser --roi ou --roi-polygon")
+
+    roi_polygon = None
+
+    if args.roi_polygon is not None:
+
+        values = args.roi_polygon
+
+        if len(values) < 6 or len(values) % 2 != 0:
             parser.error(
-                "--end-seconds doit etre positif"
+                "Le polygone doit contenir au moins "
+                "trois couples de coordonnees"
             )
+
+        roi_polygon = [
+            (values[i], values[i + 1])
+            for i in range(0, len(values), 2)
+        ]
 
     if args.red_light:
 
@@ -148,16 +229,24 @@ def main():
                 "--light-b, --stop-line et --end-seconds"
             )
 
+    # ==========================================
+    # AFFICHAGE DE LA CONFIGURATION
+    # ==========================================
+
     print("\n===== CONFIGURATION M3 =====")
     print("Source :", args.source)
     print("Confiance YOLO :", args.confidence)
     print("Taille inference :", args.image_size)
     print("FPS maximum :", args.max_fps)
+    print("Profil ByteTrack :", args.tracking_profile)
     print("Contresens active :", args.wrong_way)
     print("Feu rouge active :", args.red_light)
     print("============================\n")
 
-    # Initialisation M2
+    # ==========================================
+    # INITIALISATION M2
+    # ==========================================
+
     detector = VehicleDetector(
         "yolo26n.pt",
         confidence=args.confidence,
@@ -165,25 +254,51 @@ def main():
         image_size=args.image_size
     )
 
-    # Initialisation M3
-    tracker = VehicleTracker()
+    # ==========================================
+    # INITIALISATION M3 - BYTETRACK
+    # ==========================================
+
+    if args.tracking_profile == "sensitive":
+
+        tracker = VehicleTracker(
+            track_high_thresh=0.15,
+            track_low_thresh=0.10,
+            new_track_thresh=0.15,
+            track_buffer=30,
+            match_thresh=0.85,
+            fuse_score=False
+        )
+
+        print("\n===== BYTETRACK SENSITIVE =====")
+        print("High threshold : 0.15")
+        print("Low threshold : 0.10")
+        print("New track threshold : 0.15")
+        print("Track buffer : 30")
+        print("Match threshold : 0.85")
+        print("Fuse score : False")
+        print("===============================\n")
+
+    else:
+
+        tracker = VehicleTracker()
+
+        print("\n===== BYTETRACK STANDARD =====")
+        print("High threshold : 0.25")
+        print("Low threshold : 0.10")
+        print("New track threshold : 0.25")
+        print("Track buffer : 30")
+        print("Match threshold : 0.80")
+        print("Fuse score : True")
+        print("==============================\n")
 
     wrong_way_detector = None
     traffic_light_detector = None
     red_light_detector = None
 
-    # Initialisation du contresens
-    if args.wrong_way:
+    # ==========================================
+    # INITIALISATION DU FEU ROUGE
+    # ==========================================
 
-        wrong_way_detector = WrongWayDetector(
-            allowed_direction=args.direction,
-            min_displacement=50,
-            min_points=10,
-            confirmation_frames=5,
-            roi=args.roi
-        )
-
-    # Initialisation du feu rouge
     if args.red_light:
 
         traffic_light_detector = TrafficLightDetector(
@@ -195,20 +310,21 @@ def main():
 
         x1, y1, x2, y2 = args.stop_line
 
-        stop_line = (
-            (x1, y1),
-            (x2, y2)
+        red_light_detector = RedLightDetector(
+            stop_line=((x1, y1), (x2, y2))
         )
 
-        red_light_detector = RedLightDetector(
-            stop_line=stop_line
-        )
+    # ==========================================
+    # COMPTEURS ET VARIABLES
+    # ==========================================
 
     wrong_way_ids = set()
     red_light_ids = set()
 
     total_wrong_way = 0
     total_red_light = 0
+
+    source_shape = None
 
     window_name = "M1 + M2 + M3 - Infractions"
 
@@ -220,6 +336,10 @@ def main():
         )
 
         cv2.resizeWindow(window_name, 960, 540)
+
+        # ======================================
+        # ACQUISITION VIDEO M1
+        # ======================================
 
         with VideoReader(
             source=args.source,
@@ -235,12 +355,10 @@ def main():
 
                 frame = data["frame"]
 
-                # Limitation de la duree du test
+                # Limitation de la duree video
                 if args.end_seconds is not None:
 
-                    video_ms = data.get(
-                        "video_timestamp_ms"
-                    )
+                    video_ms = data.get("video_timestamp_ms")
 
                     if video_ms is None:
                         raise RuntimeError(
@@ -250,17 +368,119 @@ def main():
                     if video_ms >= args.end_seconds * 1000:
                         break
 
-                # Preparation M1 vers M2
+                # Resolution originale
+                height, width = frame.shape[:2]
+
+                if source_shape is None:
+
+                    source_shape = (height, width)
+
+                    print(
+                        "Resolution originale :",
+                        width, "x", height
+                    )
+
+                elif source_shape != (height, width):
+
+                    raise RuntimeError(
+                        "Changement de resolution : "
+                        "une nouvelle calibration est necessaire"
+                    )
+
+                # ==================================
+                # INITIALISATION ADAPTATIVE
+                # DU CONTRESENS
+                # ==================================
+
+                if args.wrong_way and wrong_way_detector is None:
+
+                    if args.min_displacement is None:
+
+                        min_displacement = adaptive_displacement(
+                            width,
+                            height
+                        )
+
+                    else:
+
+                        min_displacement = args.min_displacement
+
+                    # Verification du polygone
+                    if roi_polygon is not None:
+
+                        for x, y in roi_polygon:
+
+                            if not (0 <= x < width and 0 <= y < height):
+
+                                raise ValueError(
+                                    "Point du polygone hors image"
+                                )
+
+                    # Verification de la ROI rectangulaire
+                    if args.roi is not None:
+
+                        x1, y1, x2, y2 = args.roi
+
+                        if not (
+                            0 <= x1 < x2 < width
+                            and 0 <= y1 < y2 < height
+                        ):
+                            raise ValueError("ROI invalide")
+
+                    wrong_way_detector = WrongWayDetector(
+                        allowed_direction=args.direction,
+                        min_displacement=min_displacement,
+                        min_points=args.min_points,
+                        confirmation_frames=args.confirmation_frames,
+                        roi=args.roi,
+                        roi_polygon=roi_polygon,
+                        direction_threshold=args.direction_threshold
+                    )
+
+                    print("\n===== CONFIGURATION CONTRESENS =====")
+
+                    print(
+                        "Deplacement minimal :",
+                        round(min_displacement, 2),
+                        "pixels"
+                    )
+
+                    print("Direction autorisee :", args.direction)
+                    print("ROI polygonale :", roi_polygon)
+                    print("Points minimum :", args.min_points)
+
+                    print(
+                        "Frames de confirmation :",
+                        args.confirmation_frames
+                    )
+
+                    print(
+                        "Seuil de direction :",
+                        args.direction_threshold
+                    )
+
+                    print("====================================\n")
+
+                # ==================================
+                # PREPARATION M1 VERS M2
+                # ==================================
+
                 packet = prepare_for_m2(
                     data,
                     args.width,
                     args.height
                 )
 
-                # Detection des vehicules
+                # ==================================
+                # DETECTION M2
+                # ==================================
+
                 result = detector.detect(packet)
 
-                # Tracking des vehicules
+                # ==================================
+                # TRACKING M3
+                # ==================================
+
                 annotated_frame, tracked_vehicles = (
                     tracker.process_frame(frame, result)
                 )
@@ -268,32 +488,34 @@ def main():
                 infractions = []
                 light_states = {}
 
-                # Detection du contresens
+                # ==================================
+                # DETECTION DU CONTRESENS
+                # ==================================
+
                 if wrong_way_detector is not None:
 
-                    wrong_way_events = (
+                    infractions.extend(
                         wrong_way_detector.detect(
                             tracked_vehicles
                         )
                     )
 
-                    infractions.extend(wrong_way_events)
+                # ==================================
+                # DETECTION DU FEU ROUGE
+                # ==================================
 
-                # Detection du feu rouge
                 if red_light_detector is not None:
 
                     light_states = (
                         traffic_light_detector.detect(frame)
                     )
 
-                    red_light_events = (
+                    infractions.extend(
                         red_light_detector.detect(
                             tracked_vehicles,
                             light_states
                         )
                     )
-
-                    infractions.extend(red_light_events)
 
                     traffic_light_detector.draw(
                         annotated_frame,
@@ -310,7 +532,10 @@ def main():
                         2
                     )
 
-                # Traitement des infractions
+                # ==================================
+                # TRAITEMENT DES INFRACTIONS
+                # ==================================
+
                 for infraction in infractions:
 
                     track_id = infraction["track_id"]
@@ -337,8 +562,8 @@ def main():
                         "timestamp"
                     )
 
-                    infraction["video_timestamp_ms"] = (
-                        result.get("video_timestamp_ms")
+                    infraction["video_timestamp_ms"] = result.get(
+                        "video_timestamp_ms"
                     )
 
                     print(
@@ -346,11 +571,13 @@ def main():
                         json.dumps(infraction)
                     )
 
-                # Affichage des vehicules en infraction
+                # ==================================
+                # AFFICHAGE DES INFRACTIONS
+                # ==================================
+
                 for vehicle in tracked_vehicles:
 
                     track_id = vehicle["track_id"]
-
                     labels = []
 
                     if track_id in wrong_way_ids:
@@ -369,21 +596,24 @@ def main():
                         (x1, y1),
                         (x2, y2),
                         (0, 0, 255),
-                        4
+                        3
                     )
 
                     cv2.putText(
                         annotated_frame,
                         f"ID:{track_id} " + " + ".join(labels),
-                        (x1, max(25, y1 - 10)),
+                        (x1, max(15, y1 - 5)),
                         cv2.FONT_HERSHEY_SIMPLEX,
-                        0.7,
+                        0.5,
                         (0, 0, 255),
-                        2
+                        1
                     )
 
-                # Affichage ROI du contresens
-                if args.wrong_way and args.roi:
+                # ==================================
+                # AFFICHAGE ROI RECTANGULAIRE
+                # ==================================
+
+                if args.wrong_way and args.roi is not None:
 
                     x1, y1, x2, y2 = args.roi
 
@@ -395,7 +625,29 @@ def main():
                         2
                     )
 
-                # Informations dans le terminal
+                # ==================================
+                # AFFICHAGE ROI POLYGONALE
+                # ==================================
+
+                if args.wrong_way and roi_polygon is not None:
+
+                    polygon = np.array(
+                        roi_polygon,
+                        dtype=np.int32
+                    )
+
+                    cv2.polylines(
+                        annotated_frame,
+                        [polygon],
+                        True,
+                        (0, 255, 255),
+                        2
+                    )
+
+                # ==================================
+                # INFORMATIONS TERMINAL
+                # ==================================
+
                 print(
                     f"Frame {result.get('frame_id')} | "
                     f"M2: {len(result['detections'])} | "
@@ -403,22 +655,44 @@ def main():
                     f"Feux: {light_states}"
                 )
 
-                # Redimensionnement de l'affichage
+                # ==================================
+                # REDIMENSIONNEMENT AFFICHAGE
+                # ==================================
+
                 h, w = annotated_frame.shape[:2]
 
                 scale = min(
                     960 / w,
-                    540 / h,
-                    1.0
+                    540 / h
+                )
+
+                interpolation = (
+                    cv2.INTER_LINEAR
+                    if scale > 1
+                    else cv2.INTER_AREA
                 )
 
                 display = cv2.resize(
                     annotated_frame,
-                    (int(w * scale), int(h * scale)),
-                    interpolation=cv2.INTER_AREA
+                    (
+                        max(1, int(w * scale)),
+                        max(1, int(h * scale))
+                    ),
+                    interpolation=interpolation
                 )
 
-                # Compteur du contresens
+                # ==================================
+                # AFFICHAGE DES COMPTEURS
+                # ==================================
+
+                cv2.rectangle(
+                    display,
+                    (5, 5),
+                    (240, 75),
+                    (0, 0, 0),
+                    -1
+                )
+
                 cv2.putText(
                     display,
                     f"Contresens: {total_wrong_way}",
@@ -429,7 +703,6 @@ def main():
                     2
                 )
 
-                # Compteur du feu rouge
                 cv2.putText(
                     display,
                     f"Feu rouge: {total_red_light}",
@@ -440,7 +713,10 @@ def main():
                     2
                 )
 
-                # Affichage de l'etat des feux
+                # ==================================
+                # AFFICHAGE DE L'ETAT DES FEUX
+                # ==================================
+
                 for index, (name, state) in enumerate(
                     light_states.items()
                 ):
@@ -455,12 +731,16 @@ def main():
                     cv2.putText(
                         display,
                         f"{name}: {state.upper()}",
-                        (15, 90 + index * 25),
+                        (15, 100 + index * 25),
                         cv2.FONT_HERSHEY_SIMPLEX,
                         0.6,
-                        colors[state],
+                        colors.get(state, (180, 180, 180)),
                         2
                     )
+
+                # ==================================
+                # AFFICHAGE VIDEO
+                # ==================================
 
                 cv2.imshow(window_name, display)
 
@@ -471,9 +751,14 @@ def main():
 
         cv2.destroyAllWindows()
 
+        # ======================================
+        # BILAN FINAL M3
+        # ======================================
+
         print("\n===== BILAN M3 =====")
         print("Contresens :", total_wrong_way)
         print("Feux rouges :", total_red_light)
+
         print(
             "Total infractions :",
             total_wrong_way + total_red_light
