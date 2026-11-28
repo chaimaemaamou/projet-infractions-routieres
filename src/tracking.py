@@ -1,4 +1,3 @@
-
 import cv2
 import numpy as np
 
@@ -52,7 +51,7 @@ class VehicleTracker:
         # Recuperer les detections de M2
         detections = result["detections"]
 
-        # Convertir les detections au format ByteTrack
+        # Conversion au format ByteTrack
         rows = []
 
         for detection in detections:
@@ -75,7 +74,7 @@ class VehicleTracker:
             orig_shape=frame.shape[:2]
         )
 
-        # Tracking sans nouvelle detection YOLO
+        # Tracking sans nouvelle inference YOLO
         tracks = self.tracker.update(
             boxes,
             frame
@@ -110,36 +109,12 @@ class VehicleTracker:
                 (cx, cy)
             )
 
-            # Dessiner le rectangle
-            cv2.rectangle(
-                annotated_frame,
-                (x1, y1),
-                (x2, y2),
-                (255, 0, 0),
-                2
-            )
-
-            # Afficher ID et classe
-            label = (
-                f"ID:{track_id} "
-                f"{class_name} {confidence:.2f}"
-            )
-
-            cv2.putText(
-                annotated_frame,
-                label,
-                (x1, max(15, y1 - 10)),
-                cv2.FONT_HERSHEY_SIMPLEX,
-                0.5,
-                (255, 0, 0),
-                1
-            )
-
-            # Dessiner la trajectoire
+            # Recuperer la trajectoire
             points = list(
                 self.trajectoires[track_id]
             )
 
+            # Dessiner uniquement la trajectoire
             for i in range(1, len(points)):
 
                 cv2.line(

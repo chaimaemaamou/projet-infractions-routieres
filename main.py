@@ -15,6 +15,7 @@ from src.infractions.wrong_way import WrongWayDetector
 from src.infractions.red_light import RedLightDetector
 from src.infractions.traffic_light import TrafficLightDetector
 from src.infractions.multi_lane import MultiLaneDetector
+from src.infractions.multi_red_light import MultiRedLightDetector
 
 from src.scene_config import (
     load_scene_config,
@@ -254,7 +255,7 @@ def main():
 
         print(
             "Nombre de voies :",
-            len(wrong_way_config.get("lanes", []))
+            len(wrong_way_config.get("lanes", [])) + len(scene_config["red_light"].get("lanes", []))
         )
 
         print("==============================\n")
@@ -335,7 +336,10 @@ def main():
     # VALIDATION DU FEU ROUGE
     # ==========================================
 
-    if args.red_light:
+    if args.red_light and args.end_seconds is None:
+        parser.error("Le feu rouge necessite --end-seconds")
+
+    if args.red_light and scene_config is None:
 
         if not all([
             args.light_a,
@@ -430,12 +434,32 @@ def main():
     traffic_light_detector = None
 
     red_light_detector = None
+    multi_red_light_detector = None
 
     # ==========================================
     # INITIALISATION DU FEU ROUGE
     # ==========================================
 
-    if args.red_light:
+    if args.red_light and scene_config is not None:
+
+        red_config = scene_config["red_light"]
+
+        traffic_light_detector = TrafficLightDetector(
+            rois=red_config["lights"]
+        )
+
+        multi_red_light_detector = MultiRedLightDetector(
+            lanes=red_config["lanes"],
+            min_displacement=red_config.get(
+                "min_displacement", 3
+            )
+        )
+
+        print("Feu rouge multivoie initialise")
+        print("Nombre de feux :", len(red_config["lights"]))
+        print("Nombre de voies :", len(red_config["lanes"]))
+
+    elif args.red_light:
 
         traffic_light_detector = TrafficLightDetector(
             rois={
@@ -783,7 +807,30 @@ def main():
                 # DETECTION DU FEU ROUGE
                 # ==================================
 
-                if red_light_detector is not None:
+                if multi_red_light_detector is not None:
+
+                    light_states = traffic_light_detector.detect(
+                        frame
+                    )
+
+                    infractions.extend(
+                        multi_red_light_detector.detect(
+                            tracked_vehicles,
+                            light_states
+                        )
+                    )
+
+                    multi_red_light_detector.draw(
+                        annotated_frame,
+                        light_states
+                    )
+
+                    traffic_light_detector.draw(
+                        annotated_frame,
+                        light_states
+                    )
+
+                elif red_light_detector is not None:
 
                     light_states = (
                         traffic_light_detector.detect(
@@ -851,6 +898,10 @@ def main():
 
                     if scene_config is not None:
 
+                        infraction["camera_id"] = (
+                            scene_config["camera_id"]
+                        )
+
                         infraction["scene_id"] = (
                             scene_config["scene_id"]
                         )
@@ -860,13 +911,19 @@ def main():
                         json.dumps(infraction)
                     )
 
-                # ==================================
-                # AFFICHAGE DES VEHICULES EN INFRACTION
+                               # ==================================
+                # AFFICHAGE UNIQUE DES VEHICULES
                 # ==================================
 
                 for vehicle in tracked_vehicles:
 
                     track_id = vehicle["track_id"]
+
+                    class_name = vehicle["class_name"]
+
+                    confidence = vehicle["confidence"]
+
+                    x1, y1, x2, y2 = vehicle["bbox"]
 
                     labels = []
 
@@ -878,28 +935,99 @@ def main():
 
                         labels.append("RED LIGHT")
 
-                    if not labels:
+                    # Vehicule en infraction
+                    if labels:
 
-                        continue
+                        color = (0, 0, 255)
 
-                    x1, y1, x2, y2 = vehicle["bbox"]
+                        thickness = 3
 
+                        label = (
+                            f"ID:{track_id} "
+                            f"{class_name} | "
+                            + " + ".join(labels)
+                        )
+
+                    # Vehicule normal
+                    else:
+
+                        color = (255, 0, 0)
+
+                        thickness = 2
+
+                        label = (
+                            f"ID:{track_id} "
+                            f"{class_name} "
+                            f"{confidence:.2f}"
+                        )
+
+                    # Rectangle unique
                     cv2.rectangle(
                         annotated_frame,
                         (x1, y1),
                         (x2, y2),
-                        (0, 0, 255),
-                        3
+                        color,
+                        thickness
                     )
 
+                    # Parametres du texte
+                    font = cv2.FONT_HERSHEY_SIMPLEX
+                    font_scale = 0.5
+                    text_thickness = 1
+
+                    (text_width, text_height), baseline = (
+                        cv2.getTextSize(
+                            label,
+                            font,
+                            font_scale,
+                            text_thickness
+                        )
+                    )
+
+                    # Dimensions de l'image
+                    image_h, image_w = (
+                        annotated_frame.shape[:2]
+                    )
+
+                    # Position du texte
+                    label_x = max(
+                        0,
+                        min(
+                            x1,
+                            image_w - text_width - 8
+                        )
+                    )
+
+                    label_y = max(
+                        text_height + 6,
+                        min(y1 - 5, image_h - baseline - 4)
+                    )
+
+                    # Fond colore pour la lisibilite
+                    cv2.rectangle(
+                        annotated_frame,
+                        (
+                            label_x,
+                            label_y - text_height - 5
+                        ),
+                        (
+                            label_x + text_width + 8,
+                            label_y + baseline + 3
+                        ),
+                        color,
+                        -1
+                    )
+
+                    # Texte blanc unique
                     cv2.putText(
                         annotated_frame,
-                        f"ID:{track_id} " + " + ".join(labels),
-                        (x1, max(15, y1 - 5)),
-                        cv2.FONT_HERSHEY_SIMPLEX,
-                        0.5,
-                        (0, 0, 255),
-                        1
+                        label,
+                        (label_x + 4, label_y),
+                        font,
+                        font_scale,
+                        (255, 255, 255),
+                        text_thickness,
+                        cv2.LINE_AA
                     )
 
                 # ==================================
@@ -1039,6 +1167,16 @@ def main():
                 else:
 
                     number_of_lanes = 0
+
+                if multi_red_light_detector is not None:
+
+                    number_of_lanes += len(
+                        scene_config["red_light"]["lanes"]
+                    )
+
+                elif red_light_detector is not None:
+
+                    number_of_lanes += 1
 
                 cv2.putText(
                     display,
