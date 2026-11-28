@@ -11,13 +11,25 @@ TYPES_M3 = {
 PREFIXES = {"red_light": "RL", "wrong_way": "WW", "line_crossing": "LC"}
 
 
-def _instant_utc(instant=None):
-    """Retourne un datetime UTC (maintenant si instant est None)."""
-    if instant is None:
-        return datetime.now(timezone.utc)
-    if instant.tzinfo is None:
-        return instant.replace(tzinfo=timezone.utc)
-    return instant.astimezone(timezone.utc)
+def _vers_utc(valeur):
+    """datetime, texte ISO 8601 ou nombre (secondes epoch) -> datetime UTC.
+    Retourne None si la valeur est absente ou illisible."""
+    if valeur is None:
+        return None
+    try:
+        if isinstance(valeur, datetime):
+            dt = valeur
+        elif isinstance(valeur, (int, float)) and not isinstance(valeur, bool):
+            return datetime.fromtimestamp(valeur, tz=timezone.utc)
+        elif isinstance(valeur, str):
+            dt = datetime.fromisoformat(valeur.strip().replace("Z", "+00:00"))
+        else:
+            return None
+    except (ValueError, OverflowError, OSError):
+        return None
+    if dt.tzinfo is None:
+        return dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(timezone.utc)
 
 
 class AlertAdapter:
@@ -26,7 +38,7 @@ class AlertAdapter:
 
     def __init__(self, sender, camera_id="CAM01"):
         self.sender = sender
-        self.camera_id = camera_id
+        self.camera_id = camera_id          # valeur par défaut
 
     def convertir(self, infraction, instant=None):
         type_m3 = infraction.get("type")
@@ -34,15 +46,19 @@ class AlertAdapter:
         if infraction_type is None:
             raise ValueError(f"Type M3 inconnu : {type_m3}")
 
-        instant = _instant_utc(instant)
+        # Priorité : instant fourni > timestamp de l'infraction > heure actuelle
+        instant = (_vers_utc(instant)
+                   or _vers_utc(infraction.get("timestamp"))
+                   or datetime.now(timezone.utc))
+        camera_id = infraction.get("camera_id") or self.camera_id
         track_id = int(infraction["track_id"])  # KeyError si absent
 
-        event_id = (f"{PREFIXES[infraction_type]}-{self.camera_id}-"
+        event_id = (f"{PREFIXES[infraction_type]}-{camera_id}-"
                     f"{instant.strftime('%Y%m%dT%H%M%S%f')}-{track_id}")
 
         alerte = {
             "event_id": event_id,
-            "camera_id": self.camera_id,
+            "camera_id": str(camera_id),
             "track_id": track_id,
             "infraction_type": infraction_type,
             "timestamp": instant.strftime("%Y-%m-%dT%H:%M:%SZ"),
