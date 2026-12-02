@@ -1,0 +1,2 @@
+-r requirements-m2.txt
+openvino==2026.5.0
