@@ -104,6 +104,11 @@ def main():
         type=int,
         default=640
     )
+    parser.add_argument(
+        "--model",
+        default="yolo26n.pt",
+        help="Modele YOLO (fichier .pt ou dossier OpenVINO)"
+    )
 
     # ==========================================
     # PARAMETRES BYTETRACK
@@ -382,7 +387,7 @@ def main():
     # ==========================================
 
     detector = VehicleDetector(
-        "yolo26n.pt",
+        args.model,
         confidence=args.confidence,
         device="cpu",
         image_size=args.image_size
