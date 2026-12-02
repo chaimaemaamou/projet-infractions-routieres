@@ -16,18 +16,26 @@ def main():
     p.add_argument("--source", default="video/test_video.avi")
     p.add_argument("--limit", type=int, default=100, help="images mesurées")
     p.add_argument("--warmup", type=int, default=5, help="images ignorées")
+    p.add_argument("--image-size", type=int, default=640,
+                   help="résolution YOLO (multiple de 32)")
+    p.add_argument("--max-fps", type=float, default=30,
+                       help="cadence de sélection des images")
+    p.add_argument("--model", default="yolo26n.pt",
+                   help="fichier ou dossier du modèle")
     a = p.parse_args()
 
-    detector = VehicleDetector("yolo26n.pt", confidence=0.25,
-                               device="cpu", image_size=640)
+    detector = VehicleDetector(a.model, confidence=0.25,
+                               device="cpu", image_size=a.image_size)
+    
     tracker = VehicleTracker()
     proc = psutil.Process()
     proc.cpu_percent(None)
 
     stages = {"lecture": [], "preparation": [], "detection": [],
               "suivi": [], "total": []}
+    counts = []
     n = 0
-    with VideoReader(a.source, max_fps=30) as reader:
+    with VideoReader(a.source, max_fps=a.max_fps) as reader:
         while n < a.warmup + a.limit:
             t0 = time.perf_counter()
             data = reader.read()
@@ -37,6 +45,7 @@ def main():
             packet = prepare_for_m2(data, 640, 480)
             t2 = time.perf_counter()
             result = detector.detect(packet)
+            counts.append(len(result["detections"]))
             t3 = time.perf_counter()
             tracker.process_frame(data["frame"], result)
             t4 = time.perf_counter()
@@ -53,6 +62,7 @@ def main():
         print(f"{name:12s} moyenne {np.mean(values):7.1f} ms | "
               f"p95 {np.percentile(values, 95):7.1f} ms")
     print(f"\nFPS de bout en bout : {1000 / np.mean(stages['total']):.1f}")
+    print(f"Véhicules détectés / image : {np.mean(counts):.1f}")
     print(f"CPU du programme   : {proc.cpu_percent(None):.0f} % (100 % = un coeur)")
     print(f"RAM du programme   : {proc.memory_info().rss / 1e6:.0f} Mo")
 
