@@ -1,0 +1,92 @@
+﻿python : test_context_releases_on_exception (test_m1_integration.TestM1Int
+egration.test_context_releases_on_exception) ... ok
+Au caractère Ligne:1 : 1
++ python -m unittest discover -s tests -p "test_m*.py" -v 2>&1 | Out-Fi 
+...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_context_re...ception) . 
+   .. ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_packet_dimensions_and_utc 
+(test_m1_integration.TestM1Integration.test_packet_dimensions_and_utc) 
+... ok
+test_read_before_open 
+(test_m1_integration.TestM1Integration.test_read_before_open) ... ok
+test_reopen_resets_ids 
+(test_m1_integration.TestM1Integration.test_reopen_resets_ids) ... ok
+test_contract_and_empty_detections 
+(test_m2.TestM2.test_contract_and_empty_detections) ... ok
+test_invalid_inference_resolution 
+(test_m2.TestM2.test_invalid_inference_resolution) ... ok
+test_padding_excluded_and_partial_box_clipped 
+(test_m2.TestM2.test_padding_excluded_and_partial_box_clipped) ... ok
+test_source_coordinates_landscape_and_portrait 
+(test_m2.TestM2.test_source_coordinates_landscape_and_portrait) ... ok
+test_boundary_and_missed_target 
+(test_metrics.TestMetrics.test_boundary_and_missed_target) ... ok
+test_duplicate_is_false_positive 
+(test_metrics.TestMetrics.test_duplicate_is_false_positive) ... ok
+test_ignore_and_empty_frame 
+(test_metrics.TestMetrics.test_ignore_and_empty_frame) ... ok
+test_no_double_match (test_metrics.TestMetrics.test_no_double_match) ... 
+ok
+test_wrong_class_is_not_hidden_by_ignore 
+(test_metrics.TestMetrics.test_wrong_class_is_not_hidden_by_ignore) ... ok
+test_correct_direction_lane_1 
+(test_multi_lane.TestMultiLane.test_correct_direction_lane_1) ... ok
+test_correct_direction_lane_2 
+(test_multi_lane.TestMultiLane.test_correct_direction_lane_2) ... ok
+test_draw_lanes (test_multi_lane.TestMultiLane.test_draw_lanes) ... ok
+test_duplicate_lane_id 
+(test_multi_lane.TestMultiLane.test_duplicate_lane_id) ... ok
+test_empty_lanes (test_multi_lane.TestMultiLane.test_empty_lanes) ... ok
+test_empty_vehicles (test_multi_lane.TestMultiLane.test_empty_vehicles) 
+... ok
+test_lane_change (test_multi_lane.TestMultiLane.test_lane_change) ... ok
+test_no_duplicate_alert 
+(test_multi_lane.TestMultiLane.test_no_duplicate_alert) ... ok
+test_outside_all_lanes 
+(test_multi_lane.TestMultiLane.test_outside_all_lanes) ... ok
+test_two_simultaneous_infractions 
+(test_multi_lane.TestMultiLane.test_two_simultaneous_infractions) ... ok
+test_wrong_way_lane_1 
+(test_multi_lane.TestMultiLane.test_wrong_way_lane_1) ... ok
+test_wrong_way_lane_2 
+(test_multi_lane.TestMultiLane.test_wrong_way_lane_2) ... ok
+test_draw_lanes (test_multi_red_light.TestMultiRedLight.test_draw_lanes) 
+... ok
+test_duplicate_lane_id 
+(test_multi_red_light.TestMultiRedLight.test_duplicate_lane_id) ... ok
+test_empty_lanes 
+(test_multi_red_light.TestMultiRedLight.test_empty_lanes) ... ok
+test_empty_vehicles 
+(test_multi_red_light.TestMultiRedLight.test_empty_vehicles) ... ok
+test_green_light 
+(test_multi_red_light.TestMultiRedLight.test_green_light) ... ok
+test_independent_light_states 
+(test_multi_red_light.TestMultiRedLight.test_independent_light_states) 
+... ok
+test_missing_light 
+(test_multi_red_light.TestMultiRedLight.test_missing_light) ... ok
+test_no_crossing 
+(test_multi_red_light.TestMultiRedLight.test_no_crossing) ... ok
+test_no_duplicate_alert 
+(test_multi_red_light.TestMultiRedLight.test_no_duplicate_alert) ... ok
+test_opposite_direction 
+(test_multi_red_light.TestMultiRedLight.test_opposite_direction) ... ok
+test_outside_lanes 
+(test_multi_red_light.TestMultiRedLight.test_outside_lanes) ... ok
+test_red_light_lane_1 
+(test_multi_red_light.TestMultiRedLight.test_red_light_lane_1) ... ok
+test_red_light_lane_2 
+(test_multi_red_light.TestMultiRedLight.test_red_light_lane_2) ... ok
+test_two_simultaneous_infractions (test_multi_red_light.TestMultiRedLight.
+test_two_simultaneous_infractions) ... ok
+test_unknown_light 
+(test_multi_red_light.TestMultiRedLight.test_unknown_light) ... ok
+
+----------------------------------------------------------------------
+Ran 40 tests in 0.141s
+
+OK

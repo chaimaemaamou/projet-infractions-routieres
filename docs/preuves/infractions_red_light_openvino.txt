@@ -1,0 +1,13 @@
+﻿
+INFRACTION POTENTIELLE : {"type": "red_light", "track_id": 13, 
+"class_name": "car", "bbox": [714, 314, 904, 437], "position": [809, 
+437], "light_states": {"Feu A": "red"}, "stop_line": [[595.0, 424.0], 
+[850.0, 442.0]], "lane_id": "voie_1", "light_id": "Feu A", "light_state": 
+"red", "camera_id": "camera_01", "frame_id": 17, "timestamp": 
+"2026-12-02T21:34:44.143Z", "video_timestamp_ms": 1766.6666666666665, 
+"scene_id": "red_light_01"}
+Contresens : 0
+Feux rouges : 1
+Total infractions : 1
+
+

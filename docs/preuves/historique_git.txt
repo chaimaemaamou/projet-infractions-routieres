@@ -1,0 +1,30 @@
+﻿c3d0ce0 MALAKBERRAMI Wed Dec 2 03:05:00 2026 +0000 M4: mesures brutes en UTF-8
+46c6a78 MALAKBERRAMI Wed Dec 2 02:57:22 2026 +0000 M4: requirements-edge.txt (OpenVINO optionnel)
+64d1db8 MALAKBERRAMI Wed Dec 2 02:42:46 2026 +0000 M4: mesures brutes 6 videos, PyTorch et OpenVINO
+7cc4151 MALAKBERRAMI Wed Dec 2 02:05:36 2026 +0000 M4: option --model dans main.py (PyTorch ou OpenVINO), defaut inchange
+95c3937 MALAKBERRAMI Wed Dec 2 01:53:49 2026 +0000 M4: script de lancement benchmark (PyTorch / OpenVINO)
+1e94cc8 MALAKBERRAMI Wed Dec 2 01:11:10 2026 +0000 M4: option --model et benchmark OpenVINO
+4944218 MALAKBERRAMI Mon Nov 30 14:18:26 2026 +0000 M4: benchmark par etape du pipeline M1-M2-M3
+0cffa7f MALAKBERRAMI Sun Nov 29 19:15:52 2026 +0000 Merge branch 'main' into feature/edge-pipeline
+cc727b0 hibaelkourd Sat Nov 28 19:58:24 2026 +0000 Merge pull request #4 from chaimaemaamou/m5-adapter-v2
+361415a Hiba EL KOURD Sat Nov 28 20:57:31 2026 +0100 M5: adaptateur utilise camera_id et timestamp fournis par M3
+6271ab7 hibaelkourd Sat Nov 28 19:44:29 2026 +0000 Merge pull request #3 from chaimaemaamou/m5-adapter
+255474f Hiba EL KOURD Sat Nov 28 20:44:00 2026 +0100 M5: adaptateur des infractions M3 vers le contrat JSON v1.0
+c78129e Imane Sat Nov 28 16:23:41 2026 +0000 M3 ajout des outils de calibration et previsualisation des intersections
+e764382 Imane Sat Nov 28 16:21:05 2026 +0000 M3 integration feu rouge multivoie et amelioration affichage des infractions
+1c8b8b3 Imane Sat Nov 28 02:43:31 2026 +0000 M3 detection multivoie du feu rouge et tests unitaires
+5157c0f Imane Sat Nov 28 02:36:18 2026 +0000 M3 integration multivoie et configuration JSON validee sur video
+8afeb4f Imane Sat Nov 28 02:22:52 2026 +0000 M3 ajout detection multivoie et configuration JSON des scenes
+8a20bee Imane Sat Nov 28 02:12:44 2026 +0000 M3 integration du profil ByteTrack sensible et validation du contresens
+0915f98 Imane Fri Nov 27 01:53:24 2026 +0000 M3 optimisation ByteTrack et diagnostic contresens avec seuil adaptatif
+388745c Imane Fri Nov 27 01:24:20 2026 +0000 M3 adaptation automatique des seuils selon la resolution
+5e56b35 Imane Fri Nov 27 01:18:36 2026 +0000 M3 ajout ROI polygonales et optimisation configurable YOLO
+6f8f9d0 Imane Fri Nov 27 00:45:54 2026 +0000 M3 integration detection du feu rouge avec OpenCV et ByteTrack
+3aed330 Imane Thu Nov 26 20:42:43 2026 +0000 M3 detection du contresens et reduction des faux positifs
+dfb9ded Imane Thu Nov 26 12:41:16 2026 +0000 Integration M3 ByteTrack avec les detections M2 YOLO26n
+98ea2ee Imane Thu Nov 26 12:20:29 2026 +0000 Merge remote-tracking branch 'origin/codex/m2-transmission' into feature/ma-partie
+a09c551 Imane Thu Nov 26 12:18:35 2026 +0000 Sauvegarde du prototype M3 tracking
+8d4f0cc hibaelkourd Thu Nov 26 11:21:27 2026 +0000 Merge pull request #2 from chaimaemaamou/m5-topic
+c439401 Hiba EL KOURD Thu Nov 26 12:18:52 2026 +0100 M5: validation renforcée (types, confidence, timestamp) alignée sur le schéma M6
+1c962ca Hiba EL KOURD Thu Nov 26 12:11:29 2026 +0100 M5: topic MQTT aligné sur M6 (edge/infractions/alerts), broker par défaut
+7e696df hibaelkourd Sun Nov 22 21:03:25 2026 +0000 Merge pull request #1 from chaimaemaamou/m5-reseau

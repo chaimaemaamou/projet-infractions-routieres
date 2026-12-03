@@ -1,0 +1,55 @@
+{
+    "scene_id": "red_light_01",
+    "camera_id": "camera_01",
+    "resolution": {
+        "width": 1280,
+        "height": 720
+    },
+    "detection": {
+        "confidence": 0.25,
+        "image_size": 640,
+        "max_fps": 10,
+        "tracking_profile": "standard"
+    },
+    "wrong_way": {
+        "enabled": false
+    },
+    "red_light": {
+        "enabled": true,
+        "min_displacement": 3,
+        "lights": {
+            "Feu A": [749, 22, 764, 78],
+            "Feu B": [896, 45, 912, 99]
+        },
+        "lanes": [
+            {
+                "id": "voie_1",
+                "polygon": [
+                    [320, 490],
+                    [800, 515],
+                    [985, 342],
+                    [785, 328]
+                ],
+                "stop_line": [
+                    [595, 424],
+                    [850, 442]
+                ],
+                "light_id": "Feu A"
+            },
+            {
+                "id": "voie_2",
+                "polygon": [
+                    [650, 515],
+                    [1010, 535],
+                    [1126, 360],
+                    [995, 347]
+                ],
+                "stop_line": [
+                    [850, 442],
+                    [1070, 460]
+                ],
+                "light_id": "Feu B"
+            }
+        ]
+    }
+}
