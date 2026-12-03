@@ -1,0 +1,12 @@
+﻿
+INFRACTION POTENTIELLE : {"type": "wrong_way", "track_id": 94, 
+"class_name": "car", "bbox": [152, 93, 173, 124], "position": [162, 124], 
+"direction_score": -1.0, "displacement_pixels": 16.0, "lane_id": 
+"voie_gauche", "camera_id": "camera_01", "frame_id": 461, "timestamp": 
+"2026-12-02T21:46:13.317Z", "video_timestamp_ms": 30733.333333333336, 
+"scene_id": "wrong_way_01"}
+Contresens : 1
+Feux rouges : 0
+Total infractions : 1
+
+
