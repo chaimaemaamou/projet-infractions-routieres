@@ -66,3 +66,7 @@ python -m unittest discover -s tests -v
 ## Configuration préparée pour red_light_01
 
 `configs/voies_camera_01.json` et son aperçu contiennent trois voies au premier plan (bleu) et deux voies de retour à gauche du terre-plein (violet), tracées après examen des images 0, 100 et 200. Les voies partielles, la zone de virage près du terre-plein, le carrefour et la chaussée lointaine à droite sont exclus. Tous les sens restent provisoires (`direction_reviewed: false`) : ne pas utiliser cette configuration pour déclarer une infraction avant vérification. Un essai de 30 images a vérifié la lecture, les attributions et l’export.
+
+## Catalogue des vidéos
+
+Voir [les configurations du dataset](configurations_dataset_m2.md) : sélection automatique des réglages par vidéo, couverture partielle de cinq clips diurnes et statut indisponible pour les voies de nuit.

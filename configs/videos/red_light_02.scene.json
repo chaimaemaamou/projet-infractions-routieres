@@ -1,0 +1,58 @@
+{
+  "schema_version": "scene-1.0",
+  "scene_id": "red_light_02",
+  "camera_id": "camera_red_light_02",
+  "image_size": [
+    1280,
+    720
+  ],
+  "source_sha256": "96e53a5c673ca592bfd6828b87a3c45fb6e49714bfc05ad351c85b6a79428b3a",
+  "source_file": "dataset/red_light/videos/red_light_02.mp4",
+  "association_reviewed": false,
+  "notes": "Feu droit et segment transversal proposés pour voie_3 ; association à confirmer. Les autres voies ne sont pas associées à ce feu.",
+  "lanes": [
+    {
+      "lane_id": "voie_3",
+      "signal_id": "signal_right",
+      "stop_line_id": "stop_voie_3",
+      "stop_line": [
+        [
+          1070,
+          459
+        ],
+        [
+          1278,
+          478
+        ]
+      ],
+      "lamp_rois": {
+        "red": [
+          899,
+          50,
+          912,
+          63
+        ],
+        "yellow": [
+          896,
+          66,
+          909,
+          78
+        ],
+        "green": [
+          894,
+          81,
+          907,
+          94
+        ]
+      }
+    }
+  ],
+  "color_settings": {
+    "min_saturation": 90,
+    "min_value": 100,
+    "min_fraction": 0.08,
+    "min_pixels": 3,
+    "confirmation_frames": 3,
+    "max_gap_ms": 500
+  }
+}

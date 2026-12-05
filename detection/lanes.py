@@ -145,5 +145,7 @@ def draw_lanes(image, result):
         cv2.polylines(image, [polygon], True, color, 2)
         a, b = [tuple(map(round, p)) for p in lane['allowed_direction']]
         cv2.arrowedLine(image, a, b, color, 3, tipLength=.25)
-        label = lane['lane_id'] + ('' if lane['usable_for_rules'] else ' [TO REVIEW]')
-        cv2.putText(image, label, (a[0], max(20, a[1]-10)), cv2.FONT_HERSHEY_SIMPLEX, .5, color, 2)
+        small = image.shape[1] < 600
+        suffix = ' ?' if small else ' [TO REVIEW]'
+        label = lane['lane_id'] + ('' if lane['usable_for_rules'] else suffix)
+        cv2.putText(image, label, (a[0], max(12, a[1]-6)), cv2.FONT_HERSHEY_SIMPLEX, .28 if small else .5, color, 1 if small else 2)

@@ -16,8 +16,8 @@ DEFAULTS = dict(min_saturation=90, min_value=100, min_fraction=.08,
 
 def validate_scene(config):
     c = copy.deepcopy(config)
-    if c.get('schema_version') != 'scene-1.0':
-        raise ValueError('Version de scène attendue : scene-1.0')
+    if c.get('schema_version') not in ('scene-1.0', 'scene-1.1'):
+        raise ValueError('Version de scène attendue : scene-1.0 ou scene-1.1')
     for key in ('scene_id', 'camera_id', 'source_sha256'):
         if not isinstance(c.get(key), str) or not c[key]:
             raise ValueError('Champ de scène invalide : '+key)
@@ -33,18 +33,24 @@ def validate_scene(config):
         raise ValueError('Configurer au moins une voie')
     ids=set()
     for lane in lanes:
-        for key in ('lane_id','signal_id','stop_line_id'):
+        has_line = lane.get('stop_line') is not None
+        if not has_line and c['schema_version'] == 'scene-1.0':
+            raise ValueError('Une ligne est obligatoire pour scene-1.0')
+        if not has_line and lane.get('stop_line_id') is not None:
+            raise ValueError('Identifiant de ligne sans ligne')
+        for key in (('lane_id','signal_id','stop_line_id') if has_line else ('lane_id','signal_id')):
             value=lane.get(key)
             if not isinstance(value,str) or not value or (key,value) in ids:
                 raise ValueError('Identifiant manquant ou dupliqué : '+key)
             ids.add((key,value))
-        pts=lane.get('stop_line',[])
-        if len(pts)!=2 or any(len(p)!=2 for p in pts):
-            raise ValueError('La ligne doit avoir deux points')
-        if any(not isinstance(v,(float,int)) or not math.isfinite(v) for p in pts for v in p):
-            raise ValueError('Coordonnées non finies')
-        if any(not (0<=x<w and 0<=y<h) for x,y in pts) or pts[0]==pts[1]:
-            raise ValueError('Ligne invalide ou hors image')
+        if has_line:
+            pts=lane.get('stop_line',[])
+            if len(pts)!=2 or any(len(p)!=2 for p in pts):
+                raise ValueError('La ligne doit avoir deux points')
+            if any(not isinstance(v,(float,int)) or not math.isfinite(v) for p in pts for v in p):
+                raise ValueError('Coordonnées non finies')
+            if any(not (0<=x<w and 0<=y<h) for x,y in pts) or pts[0]==pts[1]:
+                raise ValueError('Ligne invalide ou hors image')
         rois=lane.get('lamp_rois',{})
         if set(rois)!=set(COLORS):
             raise ValueError('Configurer les trois lampes red/yellow/green')
@@ -149,9 +155,10 @@ class SceneAnalyzer:
                                 lamp_rois=copy.deepcopy(lane['lamp_rois']),
                                 method='hsv_in_manually_configured_lamps',
                                 usable_for_rules=bool(c['association_reviewed'] and state!='unknown')))
-            lines.append(dict(stop_line_id=lane['stop_line_id'],lane_id=lane['lane_id'],
-                              signal_id=key,points=copy.deepcopy(lane['stop_line']),
-                              method='manual_configuration',association_reviewed=c['association_reviewed']))
+            if lane.get('stop_line') is not None:
+                lines.append(dict(stop_line_id=lane['stop_line_id'],lane_id=lane['lane_id'],
+                                  signal_id=key,points=copy.deepcopy(lane['stop_line']),
+                                  method='manual_configuration',association_reviewed=c['association_reviewed']))
         return dict(scene_id=c['scene_id'],coordinate_space='source_image',
                     association_reviewed=c['association_reviewed'],traffic_lights=signals,
                     stop_lines=lines,scene_analysis_ms=(perf_counter()-start)*1000)

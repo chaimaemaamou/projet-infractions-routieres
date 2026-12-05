@@ -1,0 +1,246 @@
+{
+  "schema_version": "lanes-1.0",
+  "camera_id": "camera_red_light_02",
+  "view_id": "red_light_02",
+  "image_size": [
+    1280,
+    720
+  ],
+  "reference_source": "dataset/red_light/videos/red_light_02.mp4",
+  "reference_source_sha256": "96e53a5c673ca592bfd6828b87a3c45fb6e49714bfc05ad351c85b6a79428b3a",
+  "lanes": [
+    {
+      "lane_id": "voie_1",
+      "polygon": [
+        [
+          0,
+          590
+        ],
+        [
+          568,
+          428
+        ],
+        [
+          812,
+          444
+        ],
+        [
+          174,
+          719
+        ],
+        [
+          0,
+          719
+        ]
+      ],
+      "allowed_direction": [
+        [
+          220,
+          575
+        ],
+        [
+          400,
+          515
+        ]
+      ],
+      "direction_reviewed": false,
+      "traffic_flow": "outbound"
+    },
+    {
+      "lane_id": "voie_2",
+      "polygon": [
+        [
+          196,
+          719
+        ],
+        [
+          830,
+          447
+        ],
+        [
+          1050,
+          463
+        ],
+        [
+          754,
+          719
+        ]
+      ],
+      "allowed_direction": [
+        [
+          560,
+          620
+        ],
+        [
+          720,
+          551
+        ]
+      ],
+      "direction_reviewed": false,
+      "traffic_flow": "outbound"
+    },
+    {
+      "lane_id": "voie_3",
+      "polygon": [
+        [
+          785,
+          719
+        ],
+        [
+          1074,
+          467
+        ],
+        [
+          1279,
+          485
+        ],
+        [
+          1279,
+          719
+        ]
+      ],
+      "allowed_direction": [
+        [
+          1050,
+          620
+        ],
+        [
+          1110,
+          558
+        ]
+      ],
+      "direction_reviewed": false,
+      "traffic_flow": "outbound"
+    },
+    {
+      "lane_id": "retour_1",
+      "traffic_flow": "inbound",
+      "direction_reviewed": false,
+      "polygon": [
+        [
+          540,
+          231
+        ],
+        [
+          573,
+          207
+        ],
+        [
+          609,
+          205
+        ],
+        [
+          600,
+          226
+        ],
+        [
+          560,
+          249
+        ],
+        [
+          490,
+          269
+        ],
+        [
+          390,
+          286
+        ],
+        [
+          280,
+          300
+        ],
+        [
+          75,
+          300
+        ],
+        [
+          250,
+          276
+        ],
+        [
+          410,
+          251
+        ]
+      ],
+      "allowed_direction": [
+        [
+          480,
+          252
+        ],
+        [
+          340,
+          280
+        ]
+      ]
+    },
+    {
+      "lane_id": "retour_2",
+      "traffic_flow": "inbound",
+      "direction_reviewed": false,
+      "polygon": [
+        [
+          616,
+          206
+        ],
+        [
+          673,
+          207
+        ],
+        [
+          678,
+          231
+        ],
+        [
+          694,
+          249
+        ],
+        [
+          649,
+          265
+        ],
+        [
+          564,
+          289
+        ],
+        [
+          425,
+          311
+        ],
+        [
+          298,
+          301
+        ],
+        [
+          400,
+          288
+        ],
+        [
+          498,
+          272
+        ],
+        [
+          570,
+          252
+        ],
+        [
+          607,
+          229
+        ]
+      ],
+      "allowed_direction": [
+        [
+          615,
+          248
+        ],
+        [
+          500,
+          282
+        ]
+      ]
+    }
+  ],
+  "notes": [
+    "5 voies partielles. Même cadrage vérifié visuellement sur quatre instants de chaque clip ; empreinte propre à chaque vidéo. Carrefour et voies de virage exclus. Feu et ligne provisoires pour voie_3 seulement.",
+    "Sens proposés, non validés. Aucune règle de contresens activée."
+  ]
+}

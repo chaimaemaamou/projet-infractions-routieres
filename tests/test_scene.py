@@ -70,3 +70,13 @@ class TestScene(unittest.TestCase):
         with self.assertRaises(ValueError):a.analyze(p)
         p=packet();p['frame']=np.zeros((50,50,3),np.uint8)
         with self.assertRaises(ValueError):a.analyze(p)
+
+    def test_signal_without_stop_line(self):
+        c=config();c['schema_version']='scene-1.1'
+        c['lanes'][0]['stop_line']=None;c['lanes'][0]['stop_line_id']=None
+        a=SceneAnalyzer(c)
+        for i in range(3):r=a.analyze(packet('red',i))
+        self.assertEqual(r['stop_lines'],[])
+        self.assertEqual(r['traffic_lights'][0]['state'],'red')
+        c['schema_version']='scene-1.0'
+        with self.assertRaises(ValueError):validate_scene(c)
