@@ -1,0 +1,87 @@
+{
+  "run": "dataset-20261205-211119-470125",
+  "scope": "Vérification technique et examen des six aperçus finaux ; aucune validation de précision ou de sens autorisé.",
+  "videos": [
+    {
+      "video_id": "red_light_01",
+      "frames": 83,
+      "detections_total": 924,
+      "lane_assignments": {
+        "assigned": 462,
+        "outside": 462
+      },
+      "signal_states": {
+        "unknown": 2,
+        "red": 81
+      },
+      "configuration_status": "provisional",
+      "jsonl_sha256": "9fc62aed92dfa0922faf96ffe46dcadadfefcbfb53b8f0623d1d7cb28a367faa"
+    },
+    {
+      "video_id": "red_light_02",
+      "frames": 178,
+      "detections_total": 1177,
+      "lane_assignments": {
+        "assigned": 461,
+        "outside": 716
+      },
+      "signal_states": {
+        "unknown": 2,
+        "red": 176
+      },
+      "configuration_status": "provisional",
+      "jsonl_sha256": "eda210c961e5d7dfbe52821066fb3799d89c1282e43efd4a1bc782a739ae44fa"
+    },
+    {
+      "video_id": "red_light_03",
+      "frames": 956,
+      "detections_total": 8095,
+      "lane_assignments": {
+        "outside": 6675,
+        "assigned": 1420
+      },
+      "signal_states": {
+        "unknown": 17,
+        "green": 661,
+        "yellow": 30,
+        "red": 248
+      },
+      "configuration_status": "provisional",
+      "jsonl_sha256": "84ed5e2b2b3051fe8d134b125d73978b1b2a843c3a64cfba90366883f8b1e055"
+    },
+    {
+      "video_id": "wrong_way_01",
+      "frames": 582,
+      "detections_total": 1158,
+      "lane_assignments": {
+        "assigned": 985,
+        "outside": 173
+      },
+      "signal_states": {},
+      "configuration_status": "provisional",
+      "jsonl_sha256": "a2f5bd512caf81d045ac8a4b8bc4de7b436e82fe5b982dd17717fd67a852d2ed"
+    },
+    {
+      "video_id": "wrong_way_02",
+      "frames": 586,
+      "detections_total": 536,
+      "lane_assignments": {
+        "outside": 271,
+        "assigned": 265
+      },
+      "signal_states": {},
+      "configuration_status": "provisional",
+      "jsonl_sha256": "b75c5d5fc73745a4d422fa5b668e633d55cf04df49f313d6f9a85cc113a0af31"
+    },
+    {
+      "video_id": "wrong_way_03",
+      "frames": 578,
+      "detections_total": 0,
+      "lane_assignments": {},
+      "signal_states": {},
+      "configuration_status": "unavailable",
+      "jsonl_sha256": "be0ea36198ac0b9aa779a8adcc1ba8405a383789447491535fa39bef0ec2ed02"
+    }
+  ],
+  "frames_total": 2963
+}

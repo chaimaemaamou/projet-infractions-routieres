@@ -1,0 +1,217 @@
+{
+  "schema_version": "lanes-1.0",
+  "camera_id": "camera_wrong_way_01",
+  "view_id": "wrong_way_01",
+  "image_size": [
+    360,
+    240
+  ],
+  "reference_source": "dataset/wrong_way/videos/wrong_way_01.mp4",
+  "reference_source_sha256": "784058550dfd9278789ee24a0222c533b50322525032b6a7e577f945a26a651f",
+  "lanes": [
+    {
+      "lane_id": "retour_1",
+      "polygon": [
+        [
+          138,
+          72
+        ],
+        [
+          144,
+          72
+        ],
+        [
+          138,
+          103
+        ],
+        [
+          124,
+          145
+        ],
+        [
+          91,
+          217
+        ],
+        [
+          55,
+          217
+        ],
+        [
+          97,
+          147
+        ],
+        [
+          122,
+          105
+        ]
+      ],
+      "allowed_direction": [
+        [
+          128,
+          117
+        ],
+        [
+          99,
+          180
+        ]
+      ],
+      "traffic_flow": "inbound",
+      "direction_reviewed": false
+    },
+    {
+      "lane_id": "retour_2",
+      "polygon": [
+        [
+          146,
+          72
+        ],
+        [
+          154,
+          73
+        ],
+        [
+          166,
+          109
+        ],
+        [
+          177,
+          151
+        ],
+        [
+          185,
+          217
+        ],
+        [
+          96,
+          217
+        ],
+        [
+          128,
+          146
+        ],
+        [
+          141,
+          103
+        ]
+      ],
+      "allowed_direction": [
+        [
+          152,
+          121
+        ],
+        [
+          143,
+          185
+        ]
+      ],
+      "traffic_flow": "inbound",
+      "direction_reviewed": false
+    },
+    {
+      "lane_id": "depart_1",
+      "polygon": [
+        [
+          162,
+          74
+        ],
+        [
+          170,
+          75
+        ],
+        [
+          193,
+          106
+        ],
+        [
+          225,
+          146
+        ],
+        [
+          289,
+          217
+        ],
+        [
+          221,
+          217
+        ],
+        [
+          193,
+          149
+        ],
+        [
+          176,
+          108
+        ]
+      ],
+      "allowed_direction": [
+        [
+          233,
+          187
+        ],
+        [
+          188,
+          113
+        ]
+      ],
+      "traffic_flow": "outbound",
+      "direction_reviewed": false
+    },
+    {
+      "lane_id": "depart_2",
+      "polygon": [
+        [
+          173,
+          75
+        ],
+        [
+          182,
+          75
+        ],
+        [
+          218,
+          108
+        ],
+        [
+          268,
+          148
+        ],
+        [
+          353,
+          210
+        ],
+        [
+          353,
+          217
+        ],
+        [
+          298,
+          217
+        ],
+        [
+          231,
+          146
+        ],
+        [
+          199,
+          106
+        ]
+      ],
+      "allowed_direction": [
+        [
+          293,
+          185
+        ],
+        [
+          221,
+          118
+        ]
+      ],
+      "traffic_flow": "outbound",
+      "direction_reviewed": false
+    }
+  ],
+  "notes": [
+    "Quatre segments de voies diurnes, hors horizon et bandes de texte du bas. Pas de feu ni ligne d’arrêt visible. Incrustations existantes dans la vidéo source : ne pas les présenter comme résultats M2.",
+    "Sens proposés, non validés. Aucune règle de contresens activée."
+  ]
+}

@@ -1,3 +1,9 @@
+> État au 5 décembre 2026 : traitement complet des six clips vérifié (2 963 images). Voir [le bilan et les limites de livraison](configurations_dataset_m2.md#vérification-du-traitement-complet--5-décembre-2026). Configurations provisoires ; aucune détection sur le clip nocturne ; règles d'infraction non implémentées dans M2.
+
+> Complément local : [configuration des voies et des sens autorisés](voies_et_sens_m2.md). Cette extension prépare les données pour le suivi M3, sans détecter le contresens.
+
+> Extension locale du 5 décembre 2026 : les feux et les lignes configurées sont décrits dans [feux_et_lignes_m2.md](feux_et_lignes_m2.md). Le guide ci-dessous décrit la livraison véhicule du 17 novembre ; ses mentions « état du feu non traité » concernent cette version antérieure. L’extension n’est pas encore poussée sur GitHub.
+
 # Transmission M2 vers M3
 
 Projet Edge-AI multi-infractions | Livraison M2 v1 | 17 novembre 2026
@@ -198,3 +204,7 @@ Fichier vidéo absent : vérifier le chemin et récupérer les données m1-v1. F
 docs/evaluation_m2.md : exploration initiale. docs/comparaison_reglages_m2.md : protocole et comparaison. docs/annotations/ : référence et résultats structurés. Pour relancer le benchmark, récupérer les images locales originales ; leurs empreintes sont contrôlées. Avant validation finale : revue indépendante des annotations, davantage de scènes et coordination M2/M3 sur l’état du feu.
 
 Documentation officielle de l’API : https://docs.ultralytics.com/modes/predict/
+
+## Catalogue des vidéos
+
+Voir [les configurations du dataset](configurations_dataset_m2.md) : sélection automatique des réglages par vidéo, couverture partielle de cinq clips diurnes et statut indisponible pour les voies de nuit.
