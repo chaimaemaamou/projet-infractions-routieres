@@ -1,0 +1,50 @@
+{
+  "schema_version": "scene-1.0",
+  "scene_id": "red_light_01_demo",
+  "camera_id": "camera_01",
+  "image_size": [
+    1280,
+    720
+  ],
+  "source_sha256": "100a49369dd642c5c460eda0354ab2ca85c0975de104322f69f76e29c7eefe90",
+  "source_file": "dataset/red_light/videos/red_light_01.mp4",
+  "association_reviewed": false,
+  "notes": "Exemple de placement provisoire. Confirmer la ligne physique, la voie et le feu avec M3 avant règles. Ne pas réutiliser pour un autre clip.",
+  "lanes": [
+    {
+      "lane_id": "lane_demo",
+      "signal_id": "signal_right",
+      "stop_line_id": "stop_line_demo",
+      "stop_line": [
+        [
+          946,
+          448
+        ],
+        [
+          1211,
+          467
+        ]
+      ],
+      "lamp_rois": {
+        "red": [
+          899,
+          50,
+          912,
+          63
+        ],
+        "yellow": [
+          896,
+          66,
+          909,
+          78
+        ],
+        "green": [
+          894,
+          81,
+          907,
+          94
+        ]
+      }
+    }
+  ]
+}

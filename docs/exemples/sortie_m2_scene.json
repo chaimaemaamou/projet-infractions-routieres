@@ -1,0 +1,207 @@
+{
+  "schema_version": "m2-1.1",
+  "camera_id": "camera_01",
+  "frame_id": 11,
+  "source_frame_id": 35,
+  "timestamp": "2026-12-05T16:30:16.437Z",
+  "video_timestamp_ms": 1166.6666666666667,
+  "fps": 30.0,
+  "coordinate_space": "source_image",
+  "width": 1280,
+  "height": 720,
+  "detections": [
+    {
+      "class_id": 2,
+      "class_name": "car",
+      "confidence": 0.878173291683197,
+      "bbox": [
+        950.7018432617188,
+        441.50213623046875,
+        1179.760498046875,
+        652.2835083007812
+      ]
+    },
+    {
+      "class_id": 2,
+      "class_name": "car",
+      "confidence": 0.8690937161445618,
+      "bbox": [
+        502.6553039550781,
+        357.91632080078125,
+        716.05712890625,
+        481.03533935546875
+      ]
+    },
+    {
+      "class_id": 2,
+      "class_name": "car",
+      "confidence": 0.7027518153190613,
+      "bbox": [
+        940.6695556640625,
+        229.40133666992188,
+        974.5887451171875,
+        254.92391967773438
+      ]
+    },
+    {
+      "class_id": 2,
+      "class_name": "car",
+      "confidence": 0.6983587145805359,
+      "bbox": [
+        923.97021484375,
+        319.94573974609375,
+        1152.054443359375,
+        416.43927001953125
+      ]
+    },
+    {
+      "class_id": 2,
+      "class_name": "car",
+      "confidence": 0.603550910949707,
+      "bbox": [
+        133.53787231445312,
+        216.15850830078125,
+        255.77682495117188,
+        288.80303955078125
+      ]
+    },
+    {
+      "class_id": 2,
+      "class_name": "car",
+      "confidence": 0.49199286103248596,
+      "bbox": [
+        528.653564453125,
+        190.881103515625,
+        582.9068603515625,
+        235.70477294921875
+      ]
+    },
+    {
+      "class_id": 2,
+      "class_name": "car",
+      "confidence": 0.4247320890426636,
+      "bbox": [
+        620.6066284179688,
+        199.77813720703125,
+        689.6878051757812,
+        244.2313232421875
+      ]
+    },
+    {
+      "class_id": 2,
+      "class_name": "car",
+      "confidence": 0.3324519097805023,
+      "bbox": [
+        909.0966796875,
+        305.6603088378906,
+        1032.33935546875,
+        383.0259094238281
+      ]
+    },
+    {
+      "class_id": 2,
+      "class_name": "car",
+      "confidence": 0.29666903614997864,
+      "bbox": [
+        620.135986328125,
+        206.13412475585938,
+        661.60302734375,
+        243.73202514648438
+      ]
+    },
+    {
+      "class_id": 2,
+      "class_name": "car",
+      "confidence": 0.2842141091823578,
+      "bbox": [
+        821.69287109375,
+        216.89190673828125,
+        866.734375,
+        236.92291259765625
+      ]
+    },
+    {
+      "class_id": 2,
+      "class_name": "car",
+      "confidence": 0.2556764781475067,
+      "bbox": [
+        846.501953125,
+        210.44891357421875,
+        867.75244140625,
+        236.21185302734375
+      ]
+    },
+    {
+      "class_id": 2,
+      "class_name": "car",
+      "confidence": 0.2540682852268219,
+      "bbox": [
+        604.0003051757812,
+        181.22457885742188,
+        631.9559936523438,
+        195.68075561523438
+      ]
+    }
+  ],
+  "detection_ms": 31.831749999582826,
+  "scene_id": "red_light_01_demo",
+  "association_reviewed": false,
+  "traffic_lights": [
+    {
+      "signal_id": "signal_right",
+      "lane_id": "lane_demo",
+      "state": "red",
+      "raw_state": "red",
+      "color_fractions": {
+        "red": 0.33136094674556216,
+        "yellow": 0.0,
+        "green": 0.0
+      },
+      "reason": "single_color",
+      "observed_video_timestamp_ms": 1166.6666666666667,
+      "state_since_video_timestamp_ms": 66.66666666666667,
+      "lamp_rois": {
+        "red": [
+          899,
+          50,
+          912,
+          63
+        ],
+        "yellow": [
+          896,
+          66,
+          909,
+          78
+        ],
+        "green": [
+          894,
+          81,
+          907,
+          94
+        ]
+      },
+      "method": "hsv_in_manually_configured_lamps",
+      "usable_for_rules": false
+    }
+  ],
+  "stop_lines": [
+    {
+      "stop_line_id": "stop_line_demo",
+      "lane_id": "lane_demo",
+      "signal_id": "signal_right",
+      "points": [
+        [
+          946,
+          448
+        ],
+        [
+          1211,
+          467
+        ]
+      ],
+      "method": "manual_configuration",
+      "association_reviewed": false
+    }
+  ],
+  "scene_analysis_ms": 0.11191700014023809
+}

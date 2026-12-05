@@ -1,3 +1,7 @@
+> Complément local : [configuration des voies et des sens autorisés](voies_et_sens_m2.md). Cette extension prépare les données pour le suivi M3, sans détecter le contresens.
+
+> Extension locale du 5 décembre 2026 : les feux et les lignes configurées sont décrits dans [feux_et_lignes_m2.md](feux_et_lignes_m2.md). Le guide ci-dessous décrit la livraison véhicule du 17 novembre ; ses mentions « état du feu non traité » concernent cette version antérieure. L’extension n’est pas encore poussée sur GitHub.
+
 # Transmission M2 vers M3
 
 Projet Edge-AI multi-infractions | Livraison M2 v1 | 17 novembre 2026
