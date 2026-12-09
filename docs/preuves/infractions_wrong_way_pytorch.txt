@@ -1,0 +1,18 @@
+﻿
+INFRACTION POTENTIELLE : {"type": "wrong_way", "track_id": 8, 
+"class_name": "bus", "bbox": [108, 112, 125, 130], "position": [116, 
+130], "direction_score": -0.9079593845004517, "displacement_pixels": 
+14.317821063276353, "lane_id": "voie_gauche", "camera_id": "camera_01", 
+"frame_id": 90, "timestamp": "2026-12-02T21:35:55.584Z", 
+"video_timestamp_ms": 6000.0, "scene_id": "wrong_way_01"}
+INFRACTION POTENTIELLE : {"type": "wrong_way", "track_id": 77, 
+"class_name": "car", "bbox": [138, 117, 177, 186], "position": [157, 
+186], "direction_score": -0.9945054529214061, "displacement_pixels": 
+19.1049731745428, "lane_id": "voie_gauche", "camera_id": "camera_01", 
+"frame_id": 474, "timestamp": "2026-12-02T21:38:25.067Z", 
+"video_timestamp_ms": 31599.999999999996, "scene_id": "wrong_way_01"}
+Contresens : 2
+Feux rouges : 0
+Total infractions : 2
+
+

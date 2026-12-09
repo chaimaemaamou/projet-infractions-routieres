@@ -1,0 +1,1460 @@
+{
+  "schema_version": "m2-human-1.0",
+  "annotation_author": "assistant_visual_review",
+  "reference_status": "provisional_not_independent",
+  "coordinate_space": "source_image",
+  "bbox_format": "xyxy",
+  "policy": "Rectangles des parties visibles ; chevauchements permis ; moto sans inclure les personnes. Pickups et vans dont la classe est incertaine, groupes lointains et contours indéterminables marqués ignore. Les régions ignore sont des exclusions et non des annotations négatives. Aucune image de nuit évaluée quantitativement.",
+  "split_policy": "9 images de réglage : red_light_01/02 (même caméra) et wrong_way_01. 6 images de vérification : red_light_03 et wrong_way_02, scènes différentes. Images déjà inspectées qualitativement auparavant ; aucune recherche de réglage sur ce sous-ensemble. Ce petit ensemble reste exploratoire, pas un test indépendant officiel.",
+  "images": [
+    {
+      "file_name": "red_light_01_frame-000060_original.jpg",
+      "width": 1280,
+      "height": 720,
+      "reviewed": true,
+      "boxes": [
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            1038,
+            393,
+            1224,
+            560
+          ],
+          "ignore": false,
+          "note": "SUV au premier plan"
+        },
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            779,
+            332,
+            933,
+            431
+          ],
+          "ignore": false,
+          "note": "Voiture grise vue de dos"
+        },
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            581,
+            296,
+            821,
+            392
+          ],
+          "ignore": false,
+          "note": "SUV central : avant rétabli"
+        },
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            826,
+            315,
+            1022,
+            389
+          ],
+          "ignore": false,
+          "note": "Berline sombre, partiellement masquée"
+        },
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            511,
+            277,
+            771,
+            368
+          ],
+          "ignore": false,
+          "note": "SUV blanc partiellement masqué : rectangle des parties visibles"
+        },
+        {
+          "class_name": "ignore",
+          "class_id": null,
+          "bbox": [
+            118,
+            214,
+            247,
+            292
+          ],
+          "ignore": true,
+          "note": "Pickup : convention car/truck à valider avec l’équipe"
+        },
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            509,
+            194,
+            571,
+            241
+          ],
+          "ignore": false,
+          "note": "Véhicule rouge"
+        },
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            610,
+            212,
+            655,
+            251
+          ],
+          "ignore": false,
+          "note": "Véhicule noir en approche"
+        },
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            602,
+            176,
+            635,
+            200
+          ],
+          "ignore": false,
+          "note": "Véhicule blanc lointain"
+        },
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            810,
+            212,
+            838,
+            237
+          ],
+          "ignore": false,
+          "note": "Véhicule blanc au fond, à gauche"
+        },
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            918,
+            222,
+            954,
+            254
+          ],
+          "ignore": false,
+          "note": "Véhicule blanc à droite"
+        },
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            831,
+            207,
+            858,
+            232
+          ],
+          "ignore": false,
+          "note": "Deuxième véhicule blanc au fond"
+        },
+        {
+          "class_name": "ignore",
+          "class_id": null,
+          "bbox": [
+            739,
+            187,
+            812,
+            226
+          ],
+          "ignore": true,
+          "note": "Groupe lointain/masqué : instances et contours incertains"
+        },
+        {
+          "class_name": "ignore",
+          "class_id": null,
+          "bbox": [
+            1234,
+            378,
+            1280,
+            436
+          ],
+          "ignore": true,
+          "note": "Véhicule tronqué au bord droit : classe incertaine sur cette seule image"
+        },
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            647,
+            177,
+            675,
+            204
+          ],
+          "ignore": false,
+          "note": "Véhicule sombre lointain"
+        }
+      ],
+      "split": "reglage",
+      "sha256": "d80c31bfa81541f282f23b6a8926aa3a6948ef595078cfd70392930b8a7512f4"
+    },
+    {
+      "file_name": "red_light_01_frame-000129_original.jpg",
+      "width": 1280,
+      "height": 720,
+      "reviewed": true,
+      "boxes": [
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            0,
+            250,
+            208,
+            332
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            435,
+            195,
+            518,
+            249
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            565,
+            219,
+            624,
+            266
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            690,
+            302,
+            927,
+            382
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            943,
+            304,
+            1039,
+            367
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            1116,
+            343,
+            1280,
+            427
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            604,
+            178,
+            636,
+            206
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            647,
+            184,
+            678,
+            214
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            875,
+            211,
+            904,
+            238
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            789,
+            206,
+            817,
+            227
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "motorcycle",
+          "class_id": 3,
+          "bbox": [
+            1001,
+            349,
+            1145,
+            418
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "ignore",
+          "class_id": null,
+          "bbox": [
+            108,
+            213,
+            241,
+            293
+          ],
+          "ignore": true
+        },
+        {
+          "class_name": "ignore",
+          "class_id": null,
+          "bbox": [
+            715,
+            185,
+            792,
+            227
+          ],
+          "ignore": true
+        }
+      ],
+      "split": "reglage",
+      "sha256": "a7e6e571d06dba0d5cc5d95d1b4696759c73bed0874739c01b54037f94135bbe"
+    },
+    {
+      "file_name": "red_light_01_frame-000189_original.jpg",
+      "width": 1280,
+      "height": 720,
+      "reviewed": true,
+      "boxes": [
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            205,
+            366,
+            491,
+            564
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            0,
+            252,
+            172,
+            332
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            357,
+            196,
+            457,
+            256
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            505,
+            223,
+            575,
+            275
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            596,
+            185,
+            628,
+            215
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            645,
+            194,
+            677,
+            224
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            1041,
+            292,
+            1123,
+            344
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            893,
+            323,
+            1098,
+            404
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            851,
+            207,
+            880,
+            228
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "motorcycle",
+          "class_id": 3,
+          "bbox": [
+            773,
+            334,
+            915,
+            400
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "ignore",
+          "class_id": null,
+          "bbox": [
+            109,
+            214,
+            240,
+            291
+          ],
+          "ignore": true
+        },
+        {
+          "class_name": "ignore",
+          "class_id": null,
+          "bbox": [
+            643,
+            176,
+            674,
+            199
+          ],
+          "ignore": true
+        },
+        {
+          "class_name": "ignore",
+          "class_id": null,
+          "bbox": [
+            715,
+            186,
+            817,
+            229
+          ],
+          "ignore": true
+        }
+      ],
+      "split": "reglage",
+      "sha256": "0ce1bb462a9579298f46cb9a02105ebe4cb646a4934dbd9b7c7d30a6c560e515"
+    },
+    {
+      "file_name": "red_light_02_frame-000129_original.jpg",
+      "width": 1280,
+      "height": 720,
+      "reviewed": true,
+      "boxes": [
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            0,
+            209,
+            81,
+            281
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            38,
+            255,
+            285,
+            336
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            604,
+            299,
+            843,
+            382
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            945,
+            265,
+            1004,
+            317
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            278,
+            502,
+            646,
+            720
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            986,
+            448,
+            1218,
+            630
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "ignore",
+          "class_id": null,
+          "bbox": [
+            370,
+            319,
+            647,
+            512
+          ],
+          "ignore": true
+        },
+        {
+          "class_name": "ignore",
+          "class_id": null,
+          "bbox": [
+            600,
+            174,
+            798,
+            212
+          ],
+          "ignore": true
+        }
+      ],
+      "split": "reglage",
+      "sha256": "5699d9155d821c676a2ab8c2779cbf3042cda34837b632ff2144f0123e0824ea"
+    },
+    {
+      "file_name": "red_light_02_frame-000276_original.jpg",
+      "width": 1280,
+      "height": 720,
+      "reviewed": true,
+      "boxes": [
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            0,
+            210,
+            82,
+            282
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            916,
+            232,
+            954,
+            266
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            841,
+            357,
+            996,
+            471
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            703,
+            576,
+            1074,
+            720
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "ignore",
+          "class_id": null,
+          "bbox": [
+            561,
+            304,
+            757,
+            457
+          ],
+          "ignore": true
+        },
+        {
+          "class_name": "ignore",
+          "class_id": null,
+          "bbox": [
+            592,
+            174,
+            797,
+            215
+          ],
+          "ignore": true
+        }
+      ],
+      "split": "reglage",
+      "sha256": "6595ba51e7fe586ac4987d65b5fad944e2b484ae5a79e17a43ea7b8077e22ea6"
+    },
+    {
+      "file_name": "red_light_02_frame-000405_original.jpg",
+      "width": 1280,
+      "height": 720,
+      "reviewed": true,
+      "boxes": [
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            0,
+            210,
+            82,
+            282
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            87,
+            396,
+            398,
+            600
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            520,
+            279,
+            700,
+            361
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            595,
+            293,
+            730,
+            384
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            856,
+            354,
+            1001,
+            463
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            916,
+            312,
+            1163,
+            412
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            586,
+            184,
+            618,
+            211
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            843,
+            213,
+            873,
+            238
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "ignore",
+          "class_id": null,
+          "bbox": [
+            675,
+            288,
+            850,
+            421
+          ],
+          "ignore": true
+        },
+        {
+          "class_name": "ignore",
+          "class_id": null,
+          "bbox": [
+            710,
+            178,
+            804,
+            218
+          ],
+          "ignore": true
+        }
+      ],
+      "split": "reglage",
+      "sha256": "0f2f5e19b43d94cf24a4d2c477c41333cd066a57d62dcbba73998c3e4f39de5e"
+    },
+    {
+      "file_name": "red_light_03_frame-000692_original.jpg",
+      "width": 1280,
+      "height": 720,
+      "reviewed": true,
+      "boxes": [
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            309,
+            472,
+            444,
+            534
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            936,
+            414,
+            1015,
+            461
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            1085,
+            443,
+            1157,
+            503
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            1224,
+            420,
+            1280,
+            478
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "ignore",
+          "class_id": null,
+          "bbox": [
+            687,
+            549,
+            903,
+            707
+          ],
+          "ignore": true
+        },
+        {
+          "class_name": "ignore",
+          "class_id": null,
+          "bbox": [
+            156,
+            475,
+            310,
+            580
+          ],
+          "ignore": true
+        },
+        {
+          "class_name": "ignore",
+          "class_id": null,
+          "bbox": [
+            1014,
+            369,
+            1280,
+            439
+          ],
+          "ignore": true
+        }
+      ],
+      "split": "verification",
+      "sha256": "952a01d93fd8949e74733f695c8d8ed00d15749a961376fcd7646c7869c5b86e"
+    },
+    {
+      "file_name": "red_light_03_frame-001483_original.jpg",
+      "width": 1280,
+      "height": 720,
+      "reviewed": true,
+      "boxes": [
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            313,
+            495,
+            452,
+            561
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            312,
+            470,
+            453,
+            523
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            739,
+            520,
+            859,
+            632
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            900,
+            589,
+            1117,
+            720
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            1058,
+            471,
+            1133,
+            549
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            937,
+            414,
+            1015,
+            462
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            1224,
+            422,
+            1280,
+            479
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "ignore",
+          "class_id": null,
+          "bbox": [
+            452,
+            456,
+            599,
+            525
+          ],
+          "ignore": true
+        },
+        {
+          "class_name": "ignore",
+          "class_id": null,
+          "bbox": [
+            158,
+            474,
+            312,
+            553
+          ],
+          "ignore": true
+        },
+        {
+          "class_name": "ignore",
+          "class_id": null,
+          "bbox": [
+            1014,
+            369,
+            1280,
+            437
+          ],
+          "ignore": true
+        }
+      ],
+      "split": "verification",
+      "sha256": "6e465701d2af752e0536e7dc53a398aed81799c66d2ec26969218bb37423acc6"
+    },
+    {
+      "file_name": "red_light_03_frame-002175_original.jpg",
+      "width": 1280,
+      "height": 720,
+      "reviewed": true,
+      "boxes": [
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            349,
+            493,
+            494,
+            566
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            937,
+            415,
+            1015,
+            461
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            1017,
+            440,
+            1089,
+            489
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            1105,
+            417,
+            1156,
+            455
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "ignore",
+          "class_id": null,
+          "bbox": [
+            414,
+            530,
+            584,
+            671
+          ],
+          "ignore": true
+        },
+        {
+          "class_name": "ignore",
+          "class_id": null,
+          "bbox": [
+            158,
+            469,
+            310,
+            546
+          ],
+          "ignore": true
+        },
+        {
+          "class_name": "ignore",
+          "class_id": null,
+          "bbox": [
+            1014,
+            371,
+            1280,
+            418
+          ],
+          "ignore": true
+        },
+        {
+          "class_name": "ignore",
+          "class_id": null,
+          "bbox": [
+            1223,
+            419,
+            1280,
+            477
+          ],
+          "ignore": true
+        },
+        {
+          "class_name": "ignore",
+          "class_id": null,
+          "bbox": [
+            686,
+            691,
+            979,
+            720
+          ],
+          "ignore": true
+        }
+      ],
+      "split": "verification",
+      "sha256": "1a320bb3cc09c2b02f82e8a22ea7f1184f4f9f536038a2db87623ba874f37d6f"
+    },
+    {
+      "file_name": "wrong_way_01_frame-000210_original.jpg",
+      "width": 360,
+      "height": 240,
+      "reviewed": true,
+      "boxes": [
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            175,
+            81,
+            186,
+            93
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "truck",
+          "class_id": 7,
+          "bbox": [
+            266,
+            154,
+            342,
+            240
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "ignore",
+          "class_id": null,
+          "bbox": [
+            151,
+            89,
+            166,
+            110
+          ],
+          "ignore": true
+        },
+        {
+          "class_name": "ignore",
+          "class_id": null,
+          "bbox": [
+            130,
+            56,
+            171,
+            82
+          ],
+          "ignore": true
+        },
+        {
+          "class_name": "ignore",
+          "class_id": null,
+          "bbox": [
+            143,
+            231,
+            183,
+            240
+          ],
+          "ignore": true
+        }
+      ],
+      "split": "reglage",
+      "sha256": "f6a71e19ade457b800c7150be3e70dd3854d15c527c696663769c7c2c731a779"
+    },
+    {
+      "file_name": "wrong_way_01_frame-000451_original.jpg",
+      "width": 360,
+      "height": 240,
+      "reviewed": true,
+      "boxes": [
+        {
+          "class_name": "truck",
+          "class_id": 7,
+          "bbox": [
+            153,
+            91,
+            175,
+            125
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "truck",
+          "class_id": 7,
+          "bbox": [
+            139,
+            75,
+            153,
+            97
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "ignore",
+          "class_id": null,
+          "bbox": [
+            128,
+            53,
+            175,
+            76
+          ],
+          "ignore": true
+        }
+      ],
+      "split": "reglage",
+      "sha256": "9c503af774cc25d46094d6ccff8dba6df19a1df99ba96b7b73be2046831e17ef"
+    },
+    {
+      "file_name": "wrong_way_01_frame-000662_original.jpg",
+      "width": 360,
+      "height": 240,
+      "reviewed": true,
+      "boxes": [
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            152,
+            92,
+            165,
+            108
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            185,
+            80,
+            204,
+            95
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "ignore",
+          "class_id": null,
+          "bbox": [
+            129,
+            54,
+            180,
+            92
+          ],
+          "ignore": true
+        }
+      ],
+      "split": "reglage",
+      "sha256": "e61b52d626470be0d52ce0ffb6a28baed5cab5e428c2ddde3e33faabc7af8970"
+    },
+    {
+      "file_name": "wrong_way_02_frame-000212_original.jpg",
+      "width": 360,
+      "height": 240,
+      "reviewed": true,
+      "boxes": [
+        {
+          "class_name": "truck",
+          "class_id": 7,
+          "bbox": [
+            64,
+            85,
+            77,
+            105
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "truck",
+          "class_id": 7,
+          "bbox": [
+            139,
+            95,
+            161,
+            123
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "ignore",
+          "class_id": null,
+          "bbox": [
+            118,
+            152,
+            143,
+            188
+          ],
+          "ignore": true
+        },
+        {
+          "class_name": "ignore",
+          "class_id": null,
+          "bbox": [
+            122,
+            75,
+            138,
+            94
+          ],
+          "ignore": true
+        },
+        {
+          "class_name": "ignore",
+          "class_id": null,
+          "bbox": [
+            58,
+            49,
+            119,
+            87
+          ],
+          "ignore": true
+        }
+      ],
+      "split": "verification",
+      "sha256": "75766c86afa310d71a7ff141bf3294c45d6c701d055e3cad6ea9401e8e8a7eac"
+    },
+    {
+      "file_name": "wrong_way_02_frame-000454_original.jpg",
+      "width": 360,
+      "height": 240,
+      "reviewed": true,
+      "boxes": [
+        {
+          "class_name": "ignore",
+          "class_id": null,
+          "bbox": [
+            55,
+            46,
+            152,
+            102
+          ],
+          "ignore": true
+        }
+      ],
+      "split": "verification",
+      "sha256": "c18cbaba093c12d51109e56738160185c290a587ff36aded49a34932125c7ac1"
+    },
+    {
+      "file_name": "wrong_way_02_frame-000666_original.jpg",
+      "width": 360,
+      "height": 240,
+      "reviewed": true,
+      "boxes": [
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            74,
+            103,
+            85,
+            117
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "car",
+          "class_id": 2,
+          "bbox": [
+            98,
+            121,
+            113,
+            135
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "truck",
+          "class_id": 7,
+          "bbox": [
+            79,
+            82,
+            92,
+            104
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "truck",
+          "class_id": 7,
+          "bbox": [
+            66,
+            83,
+            79,
+            103
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "truck",
+          "class_id": 7,
+          "bbox": [
+            131,
+            91,
+            146,
+            109
+          ],
+          "ignore": false
+        },
+        {
+          "class_name": "ignore",
+          "class_id": null,
+          "bbox": [
+            57,
+            48,
+            126,
+            84
+          ],
+          "ignore": true
+        }
+      ],
+      "split": "verification",
+      "sha256": "714d31428e8ab3724f77c23b522733dd4d003a01605ab2890069af59ee00f0a7"
+    },
+    {
+      "file_name": "wrong_way_03_frame-000209_original.jpg",
+      "width": 360,
+      "height": 240,
+      "reviewed": false,
+      "split": "excluded",
+      "boxes": [],
+      "exclusion_reason": "Scène nocturne : véhicules et contours non identifiables avec confiance. Ce ne sont PAS des images négatives.",
+      "sha256": "6c92d0da48b8059be73e3568a06f549d7eb151002c9aef81bec60f725d768695"
+    },
+    {
+      "file_name": "wrong_way_03_frame-000448_original.jpg",
+      "width": 360,
+      "height": 240,
+      "reviewed": false,
+      "split": "excluded",
+      "boxes": [],
+      "exclusion_reason": "Scène nocturne : véhicules et contours non identifiables avec confiance. Ce ne sont PAS des images négatives.",
+      "sha256": "54b9277080d2ccecbdb98df2b0ff74c8d6c2c0f9f0a71400727502695622caec"
+    },
+    {
+      "file_name": "wrong_way_03_frame-000657_original.jpg",
+      "width": 360,
+      "height": 240,
+      "reviewed": false,
+      "split": "excluded",
+      "boxes": [],
+      "exclusion_reason": "Scène nocturne : véhicules et contours non identifiables avec confiance. Ce ne sont PAS des images négatives.",
+      "sha256": "215cce9340f7d4cd1a1684de3e4772b0da96aba1608a0678662eaeb65799a07f"
+    }
+  ]
+}

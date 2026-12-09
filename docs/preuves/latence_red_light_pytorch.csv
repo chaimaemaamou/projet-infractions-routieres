@@ -1,0 +1,2 @@
+type,track_id,frame_id,video_s,latence_traitement_ms,latence_publication_ms
+red_light,13,17,1.77,167.2,

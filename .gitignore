@@ -9,3 +9,10 @@ video/
 output/
 *.zip
 *.tar.gz
+
+# Fichiers locaux et résultats M2
+donnees_m1/
+runs/
+*.pt
+requirements-m1-working.txt
+tmp/

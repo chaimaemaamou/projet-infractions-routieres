@@ -1,0 +1,430 @@
+{
+  "protocol": {
+    "reference_sha256": "76c708ec9ac13ce9a095dbb6401ba06363e8f8ffe93eb77c99dfa2a22f0ef218",
+    "model_sha256": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+    "configs": [
+      {
+        "name": "base_640_c025",
+        "width": 640,
+        "height": 480,
+        "image_size": 640,
+        "confidence": 0.25
+      },
+      {
+        "name": "640_c015",
+        "width": 640,
+        "height": 480,
+        "image_size": 640,
+        "confidence": 0.15
+      },
+      {
+        "name": "640_c040",
+        "width": 640,
+        "height": 480,
+        "image_size": 640,
+        "confidence": 0.4
+      },
+      {
+        "name": "960_c025",
+        "width": 960,
+        "height": 720,
+        "image_size": 960,
+        "confidence": 0.25
+      },
+      {
+        "name": "1280_c025",
+        "width": 1280,
+        "height": 960,
+        "image_size": 1280,
+        "confidence": 0.25
+      }
+    ],
+    "repeats": 3,
+    "warmup_calls": 3,
+    "selection": "F1 micro maximal sur reglage uniquement, puis temps moyen minimal en cas d’égalité exacte.",
+    "matching": "Confiance décroissante, classe identique, IoU >= 0.5, une correspondance par véhicule. Ignore par couverture de la prédiction >=0.5 après association.",
+    "exclusions": [
+      "wrong_way_03_frame-000209_original.jpg",
+      "wrong_way_03_frame-000448_original.jpg",
+      "wrong_way_03_frame-000657_original.jpg"
+    ],
+    "versions": {
+      "ultralytics": "8.4.215",
+      "torch": "2.15.0",
+      "opencv-python": "5.0.0.93",
+      "numpy": "2.5.4"
+    },
+    "platform": "macOS-14.6.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.7",
+    "device": "cpu",
+    "limitations": "Référence visuelle provisoire de l’assistant. Petit échantillon corrélé, pas un test indépendant. Images déjà inspectées auparavant. Temps hors chargement modèle, lecture, affichage, écriture. Aucun score de nuit/bus. Ne mesure ni tracking ni infractions."
+  },
+  "selection": {
+    "name": "960_c025",
+    "width": 960,
+    "height": 720,
+    "image_size": 960,
+    "confidence": 0.25
+  },
+  "reference_counts": {
+    "reglage": {
+      "images": 9,
+      "classes": {
+        "car": 52,
+        "motorcycle": 2,
+        "truck": 3
+      },
+      "ignore_regions": 19
+    },
+    "verification": {
+      "images": 6,
+      "classes": {
+        "car": 17,
+        "truck": 5
+      },
+      "ignore_regions": 16
+    }
+  },
+  "reglage": [
+    {
+      "config": {
+        "name": "base_640_c025",
+        "width": 640,
+        "height": 480,
+        "image_size": 640,
+        "confidence": 0.25
+      },
+      "metrics": {
+        "tp": 45,
+        "fp": 8,
+        "fn": 12,
+        "precision": 0.8490566037735849,
+        "recall": 0.7894736842105263,
+        "f1": 0.8181818181818182,
+        "ignored": 11,
+        "mean_detector_ms": 53.72227622232189,
+        "p95_detector_ms": 71.34436680062208,
+        "mean_m1_m2_ms": 54.193682148387005
+      },
+      "by_scene": {
+        "red_light_01": {
+          "tp": 24,
+          "fp": 6,
+          "fn": 9,
+          "precision": 0.8,
+          "recall": 0.7272727272727273,
+          "f1": 0.7619047619047619,
+          "ignored": 7
+        },
+        "red_light_02": {
+          "tp": 18,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "ignored": 4
+        },
+        "wrong_way_01": {
+          "tp": 3,
+          "fp": 2,
+          "fn": 3,
+          "precision": 0.6,
+          "recall": 0.5,
+          "f1": 0.5454545454545454,
+          "ignored": 0
+        }
+      }
+    },
+    {
+      "config": {
+        "name": "640_c015",
+        "width": 640,
+        "height": 480,
+        "image_size": 640,
+        "confidence": 0.15
+      },
+      "metrics": {
+        "tp": 50,
+        "fp": 10,
+        "fn": 7,
+        "precision": 0.8333333333333334,
+        "recall": 0.8771929824561403,
+        "f1": 0.8547008547008547,
+        "ignored": 14,
+        "mean_detector_ms": 59.47349077757314,
+        "p95_detector_ms": 66.77465819993813,
+        "mean_m1_m2_ms": 59.97998000000533
+      },
+      "by_scene": {
+        "red_light_01": {
+          "tp": 28,
+          "fp": 7,
+          "fn": 5,
+          "precision": 0.8,
+          "recall": 0.8484848484848485,
+          "f1": 0.8235294117647058,
+          "ignored": 8
+        },
+        "red_light_02": {
+          "tp": 18,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.9473684210526315,
+          "recall": 1.0,
+          "f1": 0.972972972972973,
+          "ignored": 5
+        },
+        "wrong_way_01": {
+          "tp": 4,
+          "fp": 2,
+          "fn": 2,
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "f1": 0.6666666666666666,
+          "ignored": 1
+        }
+      }
+    },
+    {
+      "config": {
+        "name": "640_c040",
+        "width": 640,
+        "height": 480,
+        "image_size": 640,
+        "confidence": 0.4
+      },
+      "metrics": {
+        "tp": 38,
+        "fp": 3,
+        "fn": 19,
+        "precision": 0.926829268292683,
+        "recall": 0.6666666666666666,
+        "f1": 0.7755102040816326,
+        "ignored": 7,
+        "mean_detector_ms": 51.97662644416226,
+        "p95_detector_ms": 58.11939209961565,
+        "mean_m1_m2_ms": 52.415532407663974
+      },
+      "by_scene": {
+        "red_light_01": {
+          "tp": 19,
+          "fp": 3,
+          "fn": 14,
+          "precision": 0.8636363636363636,
+          "recall": 0.5757575757575758,
+          "f1": 0.6909090909090909,
+          "ignored": 4
+        },
+        "red_light_02": {
+          "tp": 17,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.9444444444444444,
+          "f1": 0.9714285714285714,
+          "ignored": 3
+        },
+        "wrong_way_01": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 4,
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5,
+          "ignored": 0
+        }
+      }
+    },
+    {
+      "config": {
+        "name": "960_c025",
+        "width": 960,
+        "height": 720,
+        "image_size": 960,
+        "confidence": 0.25
+      },
+      "metrics": {
+        "tp": 49,
+        "fp": 8,
+        "fn": 8,
+        "precision": 0.8596491228070176,
+        "recall": 0.8596491228070176,
+        "f1": 0.8596491228070176,
+        "ignored": 12,
+        "mean_detector_ms": 208.52807403705944,
+        "p95_detector_ms": 578.3032829000147,
+        "mean_m1_m2_ms": 216.3672685556203
+      },
+      "by_scene": {
+        "red_light_01": {
+          "tp": 27,
+          "fp": 6,
+          "fn": 6,
+          "precision": 0.8181818181818182,
+          "recall": 0.8181818181818182,
+          "f1": 0.8181818181818182,
+          "ignored": 6
+        },
+        "red_light_02": {
+          "tp": 18,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "ignored": 5
+        },
+        "wrong_way_01": {
+          "tp": 4,
+          "fp": 2,
+          "fn": 2,
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "f1": 0.6666666666666666,
+          "ignored": 1
+        }
+      }
+    },
+    {
+      "config": {
+        "name": "1280_c025",
+        "width": 1280,
+        "height": 960,
+        "image_size": 1280,
+        "confidence": 0.25
+      },
+      "metrics": {
+        "tp": 46,
+        "fp": 8,
+        "fn": 11,
+        "precision": 0.8518518518518519,
+        "recall": 0.8070175438596491,
+        "f1": 0.8288288288288288,
+        "ignored": 15,
+        "mean_detector_ms": 236.21379162977973,
+        "p95_detector_ms": 355.8921455001837,
+        "mean_m1_m2_ms": 237.68500159274953
+      },
+      "by_scene": {
+        "red_light_01": {
+          "tp": 25,
+          "fp": 8,
+          "fn": 8,
+          "precision": 0.7575757575757576,
+          "recall": 0.7575757575757576,
+          "f1": 0.7575757575757576,
+          "ignored": 7
+        },
+        "red_light_02": {
+          "tp": 18,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "ignored": 7
+        },
+        "wrong_way_01": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 3,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "ignored": 1
+        }
+      }
+    }
+  ],
+  "verification": [
+    {
+      "config": {
+        "name": "base_640_c025",
+        "width": 640,
+        "height": 480,
+        "image_size": 640,
+        "confidence": 0.25
+      },
+      "metrics": {
+        "tp": 15,
+        "fp": 2,
+        "fn": 7,
+        "precision": 0.8823529411764706,
+        "recall": 0.6818181818181818,
+        "f1": 0.7692307692307693,
+        "ignored": 8,
+        "mean_detector_ms": 66.38977783313749,
+        "p95_detector_ms": 77.05614554943168,
+        "mean_m1_m2_ms": 67.07834022199677
+      },
+      "by_scene": {
+        "red_light_03": {
+          "tp": 13,
+          "fp": 2,
+          "fn": 2,
+          "precision": 0.8666666666666667,
+          "recall": 0.8666666666666667,
+          "f1": 0.8666666666666667,
+          "ignored": 8
+        },
+        "wrong_way_02": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 5,
+          "precision": 1.0,
+          "recall": 0.2857142857142857,
+          "f1": 0.4444444444444444,
+          "ignored": 0
+        }
+      }
+    },
+    {
+      "config": {
+        "name": "960_c025",
+        "width": 960,
+        "height": 720,
+        "image_size": 960,
+        "confidence": 0.25
+      },
+      "metrics": {
+        "tp": 14,
+        "fp": 6,
+        "fn": 8,
+        "precision": 0.7,
+        "recall": 0.6363636363636364,
+        "f1": 0.6666666666666666,
+        "ignored": 17,
+        "mean_detector_ms": 120.02138188907136,
+        "p95_detector_ms": 149.89587685031435,
+        "mean_m1_m2_ms": 125.65443755566876
+      },
+      "by_scene": {
+        "red_light_03": {
+          "tp": 13,
+          "fp": 4,
+          "fn": 2,
+          "precision": 0.7647058823529411,
+          "recall": 0.8666666666666667,
+          "f1": 0.8125,
+          "ignored": 17
+        },
+        "wrong_way_02": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 6,
+          "precision": 0.3333333333333333,
+          "recall": 0.14285714285714285,
+          "f1": 0.2,
+          "ignored": 0
+        }
+      }
+    }
+  ],
+  "decision": {
+    "adopted": "base_640_c025",
+    "tuning_winner": "960_c025",
+    "reason": "Le gain de F1 sur les images de réglage ne se retrouve pas sur les scènes réservées. Rejet du candidat 960 ; maintien du point de départ, sans nouvelle recherche sur la vérification.",
+    "status": "baseline_provisoire_limites_connues"
+  }
+}
