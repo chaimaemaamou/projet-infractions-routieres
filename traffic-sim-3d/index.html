@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulateur 3D de Circulation Routière — Observation IA</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Conteneur du rendu WebGL 3D (100% libre sans texte incrusté) -->
+  <div id="canvas-container"></div>
+
+  <!-- Panneau de contrôle latéral droit -->
+  <aside class="control-panel">
+    <header>
+      <h1>TrafficSim 3D</h1>
+      <p>Environnement d'observation IA temps réel</p>
+    </header>
+
+    <!-- Informations de statut caméra déplacées ici -->
+    <section class="panel-section status-card">
+      <div class="rec-badge">
+        <span class="dot" id="rec-dot"></span>
+        <span id="sim-status-label">EN PAUSE</span>
+      </div>
+      <div class="cctv-meta">CAM-01 • CARREFOUR NORD-SUD • <span id="sim-clock">00:00:00</span></div>
+      <div class="cctv-meta" id="camera-mode-label">VUE : CAMÉRA SURVEILLANCE FIXE</div>
+    </section>
+
+    <!-- Boutons principaux -->
+    <div class="btn-group">
+      <button id="btn-start" class="btn btn-start">▶ START</button>
+      <button id="btn-pause" class="btn btn-pause" disabled>⏸ PAUSE</button>
+      <button id="btn-reset" class="btn btn-reset">↺ RESET</button>
+    </div>
+
+    <!-- Sélection des caméras -->
+    <section class="panel-section">
+      <h2>Caméras d'observation</h2>
+      <div class="cam-buttons">
+        <button class="btn-cam active" data-cam="cctv">CCTV Fixe</button>
+        <button class="btn-cam" data-cam="aerial">Vue Aérienne</button>
+        <button class="btn-cam" data-cam="free">Libre / Zoom</button>
+      </div>
+      <label class="checkbox-row">
+        <input type="checkbox" id="toggle-gt" />
+        <span>Afficher marqueurs IA (Vérité terrain)</span>
+      </label>
+    </section>
+
+    <!-- Statistiques en direct -->
+    <section class="panel-section stats-grid">
+      <div class="stat-box">
+        <span class="stat-value" id="stat-vehicles">0</span>
+        <span class="stat-label">Véhicules actifs</span>
+      </div>
+      <div class="stat-box alert">
+        <span class="stat-value" id="stat-infractions">0</span>
+        <span class="stat-label">Infractions simulées</span>
+      </div>
+    </section>
+
+    <!-- Indicateurs des 2 infractions conservées -->
+    <section class="panel-section">
+      <h2>Détection & Journal Infractions</h2>
+      <div class="infraction-indicators">
+        <div class="ind-card" id="ind-wrongway">
+          <span class="ind-dot"></span>
+          <div class="ind-info">
+            <strong>1. Contresens</strong>
+            <small>Circulation en voie opposée</small>
+          </div>
+          <span class="ind-count" id="count-wrongway">0</span>
+        </div>
+        <div class="ind-card" id="ind-redlight">
+          <span class="ind-dot"></span>
+          <div class="ind-info">
+            <strong>2. Feu rouge grillé</strong>
+            <small>Traversée interdite au rouge</small>
+          </div>
+          <span class="ind-count" id="count-redlight">0</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Réglages dynamiques -->
+    <section class="panel-section sliders">
+      <h2>Paramètres de simulation</h2>
+
+      <div class="slider-item">
+        <div class="slider-header">
+          <label for="slider-density">Densité du trafic</label>
+          <span id="val-density">60%</span>
+        </div>
+        <input type="range" id="slider-density" min="10" max="100" value="60" />
+      </div>
+
+      <div class="slider-item">
+        <div class="slider-header">
+          <label for="slider-speed">Vitesse globale</label>
+          <span id="val-speed">1.0x</span>
+        </div>
+        <input type="range" id="slider-speed" min="0.5" max="2.5" step="0.1" value="1.0" />
+      </div>
+
+      <div class="slider-item">
+        <div class="slider-header">
+          <label for="slider-freq-wrongway">Fréq. Contresens</label>
+          <span id="val-freq-wrongway">20%</span>
+        </div>
+        <input type="range" id="slider-freq-wrongway" min="0" max="100" value="45" />
+      </div>
+
+      <div class="slider-item">
+        <div class="slider-header">
+          <label for="slider-freq-redlight">Fréq. Feu rouge</label>
+          <span id="val-freq-redlight">25%</span>
+        </div>
+        <input type="range" id="slider-freq-redlight" min="0" max="100" value="55" />
+      </div>
+    </section>
+
+    <!-- Export / Flux externe IA -->
+    <section class="panel-section api-box">
+      <h2>Flux & Intégration IA</h2>
+      <button id="btn-snapshot" class="btn btn-secondary">📸 Capturer Frame WebGL</button>
+      <small>API JS globale : <code>window.TrafficSimAPI</code></small>
+    </section>
+  </aside>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

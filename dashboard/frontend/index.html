@@ -1,0 +1,126 @@
+#Ce fichier contient les 4 cartes de statistiques, le graphique Chart.js, la barre de filtres, le tableau des événements et la fenêtre modale de détails.
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edge-AI Surveillance | Tableau de Bord Infractions</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <!-- Bibliothèque Chart.js pour les statistiques -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <h1>Edge-AI Traffic Monitor</h1>
+            <span class="badge-live" id="live-status">● Temps réel actif (2s)</span>
+        </div>
+        <div class="header-actions">
+            <a href="/docs" target="_blank" class="btn-outline">Documentation API</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- 1. Cartes KPIs -->
+        <section class="kpi-grid">
+            <div class="kpi-card total">
+                <span class="kpi-label">Total Infractions</span>
+                <span class="kpi-value" id="kpi-total">0</span>
+            </div>
+            <div class="kpi-card line">
+                <span class="kpi-label">Ligne Interdite (P1)</span>
+                <span class="kpi-value" id="kpi-line">0</span>
+            </div>
+            <div class="kpi-card wrong">
+                <span class="kpi-label">Contresens (P1)</span>
+                <span class="kpi-value" id="kpi-wrong">0</span>
+            </div>
+            <div class="kpi-card red">
+                <span class="kpi-label">Feu Rouge (P2)</span>
+                <span class="kpi-value" id="kpi-red">0</span>
+            </div>
+        </section>
+
+        <!-- 2. Graphique & Filtres -->
+        <section class="middle-grid">
+            <div class="card chart-card">
+                <h2>Répartition par Catégorie</h2>
+                <div class="chart-wrapper">
+                    <canvas id="infractionsChart"></canvas>
+                </div>
+            </div>
+
+            <div class="card filter-card">
+                <h2>Filtres de Recherche</h2>
+                <div class="filters-form">
+                    <div class="form-group">
+                        <label for="filter-type">Type d'infraction</label>
+                        <select id="filter-type">
+                            <option value="">Toutes les infractions</option>
+                            <option value="line_crossing">Franchissement de ligne</option>
+                            <option value="wrong_way">Circulation à contresens</option>
+                            <option value="red_light">Passage au feu rouge</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="filter-camera">Caméra</label>
+                        <select id="filter-camera">
+                            <option value="">Toutes les caméras</option>
+                            <option value="CAM01">CAM01</option>
+                            <option value="CAM02">CAM02</option>
+                            <option value="CAM03">CAM03</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="filter-date">Date (UTC)</label>
+                        <input type="date" id="filter-date">
+                    </div>
+                    <button id="btn-reset-filters" class="btn-secondary">Réinitialiser les filtres</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Tableau des alertes -->
+        <section class="card table-card">
+            <div class="table-header">
+                <h2>Journal des Infractions Détectées</h2>
+                <span id="events-count" class="muted-text">0 événement affiché</span>
+            </div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID Événement</th>
+                            <th>Horodatage (UTC)</th>
+                            <th>Catégorie</th>
+                            <th>Caméra</th>
+                            <th>Track ID</th>
+                            <th>Confiance IA</th>
+                            <th>Preuve</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="events-tbody">
+                        <tr><td colspan="8" class="empty-state">Chargement des données...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- 4. Fenêtre Modale de Détails -->
+    <div id="detail-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Détails de l'infraction</h3>
+                <button id="close-modal" class="btn-close">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-body">
+                <!-- Rempli dynamiquement par JS -->
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
