@@ -1,0 +1,10 @@
+{
+  "source_sha256": "b94ca1e81f437c3c98ee50b78066fb378cc7c8e65440aa18f36e90a42e1bbd39",
+  "notes": "Axes courbes provisoires au milieu des polygones M2. L'ordre de leurs points suit les flèches proposées. Chaque direction conserve son statut à vérifier.",
+  "direction_paths": {
+    "retour_1": [[73, 72], [64, 88], [66, 110], [74, 131], [90, 156], [112, 182]],
+    "retour_2": [[82, 72], [80, 88], [85, 108], [98, 129], [123, 155], [152, 182]],
+    "depart_1": [[221, 182], [177, 155], [143, 130], [119, 105], [111, 84], [117, 69]],
+    "depart_2": [[272, 182], [221, 156], [174, 130], [143, 105], [127, 84], [126, 69]]
+  }
+}

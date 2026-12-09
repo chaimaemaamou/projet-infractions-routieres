@@ -1,3 +1,6 @@
+import math
+from time import perf_counter
+
 import cv2
 from datetime import datetime, timezone
 
@@ -41,6 +44,7 @@ class VideoReader:
         self.frame_stride = 1
         self.fps_accumulator = 0.0
         self.total_frames = 0
+        self.started = None
 
     def open(self):
         """Ouvre la vidéo ou la caméra."""
@@ -78,6 +82,7 @@ class VideoReader:
 
         self.frame_stride = 1
         self.fps_accumulator = 0.0
+        self.started = perf_counter()
 
         return self
 
@@ -134,6 +139,13 @@ class VideoReader:
             video_timestamp_ms = self.capture.get(
                 cv2.CAP_PROP_POS_MSEC
             )
+            if isinstance(self.source, int):
+                video_timestamp_ms = (perf_counter() - self.started) * 1000
+            elif (not math.isfinite(video_timestamp_ms) or video_timestamp_ms < 0
+                  or (video_timestamp_ms == 0 and current_source_id > 0)):
+                if self.fps <= 0:
+                    raise RuntimeError("Horodatage vidéo et fréquence source indisponibles.")
+                video_timestamp_ms = current_source_id * 1000 / self.fps
 
             if self.width is not None:
                 frame = cv2.resize(

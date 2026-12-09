@@ -1,0 +1,97 @@
+{
+  "scene_id": "wrong_way_02",
+  "source": "dataset/wrong_way/videos/wrong_way_02.mp4",
+  "camera_id": "camera_wrong_way_02",
+  "frames_processed": 240,
+  "source_frames": 880,
+  "source_fps": 15.0,
+  "source_width": 360,
+  "source_height": 240,
+  "duration_seconds": 58.666666666666664,
+  "last_video_timestamp_ms": 15933.333333333334,
+  "cuts": [],
+  "alerts": {},
+  "detections_by_class": {
+    "truck": 210,
+    "car": 357,
+    "bus": 12
+  },
+  "tracks_by_class": {
+    "truck": 194,
+    "car": 308,
+    "bus": 9
+  },
+  "unique_track_ids": 24,
+  "light_states": {},
+  "settings": {
+    "model": "yolo26n.pt",
+    "confidence": 0.15,
+    "image_size": 640,
+    "max_fps": 15,
+    "tracking_profile": "sensitive",
+    "cpu_threads": 4,
+    "detection_rois": null,
+    "roi_image_size": null,
+    "headless": true
+  },
+  "elapsed_seconds": 12.448,
+  "processing_fps": 19.28,
+  "peak_rss_mib": 418.49,
+  "mean_cpu_percent": 644.17,
+  "stage_ms": {
+    "acquisition": {
+      "samples": 241,
+      "mean": 0.439,
+      "median": 0.294,
+      "p95": 0.399
+    },
+    "scene_continuity": {
+      "samples": 240,
+      "mean": 0.003,
+      "median": 0.003,
+      "p95": 0.004
+    },
+    "preprocessing": {
+      "samples": 240,
+      "mean": 0.647,
+      "median": 0.546,
+      "p95": 0.987
+    },
+    "yolo": {
+      "samples": 240,
+      "mean": 49.724,
+      "median": 36.175,
+      "p95": 48.727
+    },
+    "bytetrack": {
+      "samples": 240,
+      "mean": 0.761,
+      "median": 0.767,
+      "p95": 1.049
+    },
+    "lights": {
+      "samples": 240,
+      "mean": 0.001,
+      "median": 0.001,
+      "p95": 0.002
+    },
+    "rules": {
+      "samples": 240,
+      "mean": 0.09,
+      "median": 0.061,
+      "p95": 0.197
+    },
+    "result_writing": {
+      "samples": 240,
+      "mean": 0.001,
+      "median": 0.001,
+      "p95": 0.001
+    },
+    "frame_processing": {
+      "samples": 240,
+      "mean": 51.272,
+      "median": 37.774,
+      "p95": 49.701
+    }
+  }
+}

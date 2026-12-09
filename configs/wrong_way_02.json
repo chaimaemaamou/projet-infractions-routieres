@@ -1,0 +1,58 @@
+{
+    "scene_id": "wrong_way_02",
+    "camera_id": "camera_02",
+    "resolution": {
+        "width": 360,
+        "height": 240
+    },
+    "detection": {
+        "confidence": 0.15,
+        "image_size": 960,
+        "max_fps": 15,
+        "tracking_profile": "sensitive"
+    },
+    "roi_detection": {
+        "enabled": true,
+        "confidence": 0.10,
+        "image_size": 960,
+        "iou_threshold": 0.45,
+        "rois": [
+            [50, 65, 115, 125]
+        ]
+    },
+    "wrong_way": {
+        "enabled": true,
+        "min_displacement": null,
+        "min_points": 3,
+        "confirmation_frames": 1,
+        "direction_threshold": -0.60,
+        "lanes": [
+            {
+                "id": "voie_gauche",
+                "polygon": [
+                    [52, 118],
+                    [95, 95],
+                    [235, 222],
+                    [120, 234]
+                ],
+                "direction": [0.5, 1]
+            },
+            {
+                "id": "voie_droite",
+                "polygon": [
+                    [112, 101],
+                    [148, 93],
+                    [319, 201],
+                    [255, 219]
+                ],
+                "direction": [-1, -0.65],
+                "min_points": 5,
+                "confirmation_frames": 3,
+                "direction_threshold": -0.80
+            }
+        ]
+    },
+    "red_light": {
+        "enabled": false
+    }
+}

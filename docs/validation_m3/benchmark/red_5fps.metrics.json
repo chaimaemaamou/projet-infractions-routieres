@@ -1,0 +1,109 @@
+{
+  "scene_id": "red_light_01",
+  "source": "dataset/red_light/videos/red_light_01.mp4",
+  "camera_id": "camera_red_light_01",
+  "frames_processed": 41,
+  "source_frames": 251,
+  "source_fps": 30.0,
+  "source_width": 1280,
+  "source_height": 720,
+  "duration_seconds": 8.366666666666667,
+  "last_video_timestamp_ms": 8166.666666666666,
+  "cuts": [],
+  "alerts": {
+    "red_light": 1
+  },
+  "detections_by_class": {
+    "car": 377,
+    "truck": 62,
+    "motorcycle": 16,
+    "bus": 1
+  },
+  "tracks_by_class": {
+    "car": 302,
+    "truck": 51,
+    "motorcycle": 12
+  },
+  "unique_track_ids": 29,
+  "light_states": {
+    "signal_right": {
+      "unknown": 2,
+      "red": 39
+    },
+    "signal_center": {
+      "unknown": 2,
+      "red": 39
+    }
+  },
+  "settings": {
+    "model": "yolo26n.pt",
+    "confidence": 0.25,
+    "image_size": 640,
+    "max_fps": 5,
+    "tracking_profile": "standard",
+    "cpu_threads": 4,
+    "detection_rois": null,
+    "roi_image_size": null,
+    "headless": true
+  },
+  "elapsed_seconds": 4.883,
+  "processing_fps": 8.397,
+  "peak_rss_mib": 478.73,
+  "mean_cpu_percent": 447.04,
+  "stage_ms": {
+    "acquisition": {
+      "samples": 42,
+      "mean": 12.302,
+      "median": 11.678,
+      "p95": 12.623
+    },
+    "scene_continuity": {
+      "samples": 41,
+      "mean": 0.004,
+      "median": 0.004,
+      "p95": 0.005
+    },
+    "preprocessing": {
+      "samples": 41,
+      "mean": 0.493,
+      "median": 0.442,
+      "p95": 0.68
+    },
+    "yolo": {
+      "samples": 41,
+      "mean": 102.471,
+      "median": 35.158,
+      "p95": 40.246
+    },
+    "bytetrack": {
+      "samples": 41,
+      "mean": 1.435,
+      "median": 1.423,
+      "p95": 1.727
+    },
+    "lights": {
+      "samples": 41,
+      "mean": 0.919,
+      "median": 0.321,
+      "p95": 0.385
+    },
+    "rules": {
+      "samples": 41,
+      "mean": 0.143,
+      "median": 0.121,
+      "p95": 0.183
+    },
+    "result_writing": {
+      "samples": 41,
+      "mean": 0.002,
+      "median": 0.001,
+      "p95": 0.002
+    },
+    "frame_processing": {
+      "samples": 41,
+      "mean": 105.685,
+      "median": 37.958,
+      "p95": 43.257
+    }
+  }
+}

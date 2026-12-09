@@ -1,0 +1,5 @@
+{
+  "source_sha256": "b4baa6053d4ce12c7d36f997125d1067089c8903c11eb8a977b43193c7f57800",
+  "image_size": [360, 240],
+  "notes": "Résolution vérifiée avec OpenCV. Observation uniquement. Les phares, la faible définition et les incrustations empêchent de valider voies et trajectoires."
+}

@@ -1,0 +1,12 @@
+{
+  "source_sha256": "784058550dfd9278789ee24a0222c533b50322525032b6a7e577f945a26a651f",
+  "notes": "Contresens plausible à 6 s sur retour_1. L'inférence ciblée facultative permet deux fenêtres de cinq points consécutives malgré les incrustations. Les autres voies gardent trois confirmations et toutes les directions restent provisoires.",
+  "wrong_way_overrides": {"retour_1": {"confirmation_frames": 2}},
+  "roi_detection": {
+    "enabled": true,
+    "confidence": 0.15,
+    "image_size": 320,
+    "iou_threshold": 0.45,
+    "rois": [[75, 69, 159, 163]]
+  }
+}

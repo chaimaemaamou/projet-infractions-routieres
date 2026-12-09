@@ -1,0 +1,157 @@
+{
+  "scene_id": "demo_6_videos",
+  "source": "output/demo_6_videos.mp4",
+  "camera_id": "camera_01",
+  "frames_processed": 1483,
+  "source_frames": 8902,
+  "source_fps": 30.00013164234355,
+  "source_width": 1280,
+  "source_height": 720,
+  "duration_seconds": 296.73203125,
+  "last_video_timestamp_ms": 296598.6979166666,
+  "cuts": [
+    {
+      "video_timestamp_ms": 8399.348958333332,
+      "source_frame_id": 252,
+      "reason": "declared_cut",
+      "score": {
+        "pixel_difference": 0.06945862835875091,
+        "color_distance": 0.2176751064255098
+      }
+    },
+    {
+      "video_timestamp_ms": 26398.697916666668,
+      "source_frame_id": 792,
+      "reason": "declared_cut",
+      "score": {
+        "pixel_difference": 0.2114611701161946,
+        "color_distance": 0.5215031899264606
+      }
+    },
+    {
+      "video_timestamp_ms": 121998.69791666667,
+      "source_frame_id": 3660,
+      "reason": "declared_cut",
+      "score": {
+        "pixel_difference": 0.27181542755991284,
+        "color_distance": 0.7676793374848896
+      }
+    },
+    {
+      "video_timestamp_ms": 180198.6979166667,
+      "source_frame_id": 5406,
+      "reason": "declared_cut",
+      "score": {
+        "pixel_difference": 0.13474832062454611,
+        "color_distance": 0.4673399681127805
+      }
+    },
+    {
+      "video_timestamp_ms": 238998.69791666666,
+      "source_frame_id": 7170,
+      "reason": "declared_cut",
+      "score": {
+        "pixel_difference": 0.1572213144517066,
+        "color_distance": 0.5839442176306667
+      }
+    }
+  ],
+  "alerts": {},
+  "detections_by_class": {
+    "car": 5235,
+    "truck": 385,
+    "motorcycle": 16,
+    "bus": 111
+  },
+  "tracks_by_class": {
+    "car": 4220,
+    "truck": 177,
+    "motorcycle": 10,
+    "bus": 89
+  },
+  "unique_track_ids": 200,
+  "light_states": {},
+  "settings": {
+    "model": "yolo26n.pt",
+    "confidence": 0.25,
+    "image_size": 640,
+    "max_fps": 5,
+    "tracking_profile": "standard",
+    "cpu_threads": 4,
+    "detection_rois": null,
+    "roi_image_size": null,
+    "headless": true
+  },
+  "elapsed_seconds": 1006.009,
+  "processing_fps": 1.474,
+  "peak_rss_mib": 497.34,
+  "mean_cpu_percent": 69.12,
+  "stage_ms": {
+    "acquisition": {
+      "samples": 1484,
+      "mean": 13.375,
+      "median": 13.18,
+      "p95": 16.255
+    },
+    "scene_continuity": {
+      "samples": 1483,
+      "mean": 1.151,
+      "median": 1.082,
+      "p95": 1.508
+    },
+    "preprocessing": {
+      "samples": 1483,
+      "mean": 0.486,
+      "median": 0.468,
+      "p95": 0.602
+    },
+    "yolo": {
+      "samples": 1483,
+      "mean": 661.834,
+      "median": 39.302,
+      "p95": 53.618
+    },
+    "bytetrack": {
+      "samples": 1483,
+      "mean": 1.053,
+      "median": 0.85,
+      "p95": 1.937
+    },
+    "lights": {
+      "samples": 1483,
+      "mean": 0.001,
+      "median": 0.001,
+      "p95": 0.002
+    },
+    "rules": {
+      "samples": 1483,
+      "mean": 0.001,
+      "median": 0.001,
+      "p95": 0.002
+    },
+    "result_writing": {
+      "samples": 1483,
+      "mean": 0.116,
+      "median": 0.06,
+      "p95": 0.299
+    },
+    "annotation": {
+      "samples": 1,
+      "mean": 28.904,
+      "median": 28.904,
+      "p95": 28.904
+    },
+    "snapshot_writing": {
+      "samples": 1,
+      "mean": 35.017,
+      "median": 35.017,
+      "p95": 35.017
+    },
+    "frame_processing": {
+      "samples": 1483,
+      "mean": 664.92,
+      "median": 42.188,
+      "p95": 57.98
+    }
+  }
+}

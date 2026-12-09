@@ -1,5 +1,7 @@
 # M1 — Acquisition vidéo et prétraitement
 
+La branche d'intégration M3 fournit le suivi ByteTrack et les règles de contresens et de feu rouge dans `main.py`. Pour reproduire les essais ou reprendre les modules suivants, consulter le [démarrage M3](README_M3.md) et la [transmission M4, M5 et M6](TRANSMISSION_M4_M5_M6.md). Les sections suivantes documentent la livraison M1.
+
 ## Périmètre
 Lecture de fichiers vidéo et de caméras via OpenCV, sélection des images,
 horodatage UTC, prétraitement et fourniture de jeux d’essai.

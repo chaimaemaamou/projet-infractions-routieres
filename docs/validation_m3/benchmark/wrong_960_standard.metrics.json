@@ -1,0 +1,98 @@
+{
+  "scene_id": "wrong_way_02",
+  "source": "dataset/wrong_way/videos/wrong_way_02.mp4",
+  "camera_id": "camera_wrong_way_02",
+  "frames_processed": 240,
+  "source_frames": 880,
+  "source_fps": 15.0,
+  "source_width": 360,
+  "source_height": 240,
+  "duration_seconds": 58.666666666666664,
+  "last_video_timestamp_ms": 15933.333333333334,
+  "cuts": [],
+  "alerts": {},
+  "detections_by_class": {
+    "truck": 266,
+    "car": 320,
+    "bus": 23,
+    "motorcycle": 1
+  },
+  "tracks_by_class": {
+    "truck": 149,
+    "car": 116,
+    "bus": 9
+  },
+  "unique_track_ids": 14,
+  "light_states": {},
+  "settings": {
+    "model": "yolo26n.pt",
+    "confidence": 0.15,
+    "image_size": 960,
+    "max_fps": 15,
+    "tracking_profile": "standard",
+    "cpu_threads": 4,
+    "detection_rois": null,
+    "roi_image_size": null,
+    "headless": true
+  },
+  "elapsed_seconds": 19.227,
+  "processing_fps": 12.482,
+  "peak_rss_mib": 455.75,
+  "mean_cpu_percent": 691.16,
+  "stage_ms": {
+    "acquisition": {
+      "samples": 241,
+      "mean": 0.346,
+      "median": 0.301,
+      "p95": 0.413
+    },
+    "scene_continuity": {
+      "samples": 240,
+      "mean": 0.003,
+      "median": 0.003,
+      "p95": 0.004
+    },
+    "preprocessing": {
+      "samples": 240,
+      "mean": 0.578,
+      "median": 0.547,
+      "p95": 0.947
+    },
+    "yolo": {
+      "samples": 240,
+      "mean": 78.251,
+      "median": 63.955,
+      "p95": 81.437
+    },
+    "bytetrack": {
+      "samples": 240,
+      "mean": 0.712,
+      "median": 0.728,
+      "p95": 1.088
+    },
+    "lights": {
+      "samples": 240,
+      "mean": 0.001,
+      "median": 0.001,
+      "p95": 0.002
+    },
+    "rules": {
+      "samples": 240,
+      "mean": 0.082,
+      "median": 0.05,
+      "p95": 0.188
+    },
+    "result_writing": {
+      "samples": 240,
+      "mean": 0.001,
+      "median": 0.001,
+      "p95": 0.001
+    },
+    "frame_processing": {
+      "samples": 240,
+      "mean": 79.67,
+      "median": 65.349,
+      "p95": 83.404
+    }
+  }
+}

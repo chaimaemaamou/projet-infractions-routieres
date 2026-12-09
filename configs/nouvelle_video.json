@@ -1,0 +1,76 @@
+{
+  "scene_id": "nouvelle_video",
+  "camera_id": "camera_01",
+  "resolution": {
+    "width": 816,
+    "height": 464
+  },
+  "detection": {
+    "confidence": 0.15,
+    "image_size": 960,
+    "max_fps": 15,
+    "tracking_profile": "sensitive"
+  },
+  "wrong_way": {
+    "enabled": true,
+    "min_displacement": null,
+    "min_points": 5,
+    "confirmation_frames": 3,
+    "direction_threshold": -0.6,
+    "lanes": [
+      {
+        "id": "voie_gauche",
+        "polygon": [
+          [
+            341,
+            282
+          ],
+          [
+            423,
+            288
+          ],
+          [
+            408,
+            460
+          ],
+          [
+            226,
+            462
+          ]
+        ],
+        "direction": [
+          0,
+          1
+        ]
+      },
+      {
+        "id": "voie_droite",
+        "polygon": [
+          [
+            428,
+            285
+          ],
+          [
+            505,
+            283
+          ],
+          [
+            591,
+            459
+          ],
+          [
+            409,
+            459
+          ]
+        ],
+        "direction": [
+          0,
+          -1
+        ]
+      }
+    ]
+  },
+  "red_light": {
+    "enabled": false
+  }
+}

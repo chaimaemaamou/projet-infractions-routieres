@@ -1,0 +1,277 @@
+{
+  "schema_version": "lanes-1.0",
+  "camera_id": "camera_wrong_way_02",
+  "view_id": "wrong_way_02",
+  "image_size": [
+    360,
+    240
+  ],
+  "reference_source": "dataset/wrong_way/videos/wrong_way_02.mp4",
+  "reference_source_sha256": "b94ca1e81f437c3c98ee50b78066fb378cc7c8e65440aa18f36e90a42e1bbd39",
+  "lanes": [
+    {
+      "lane_id": "retour_1",
+      "polygon": [
+        [
+          70,
+          70
+        ],
+        [
+          76,
+          70
+        ],
+        [
+          72,
+          88
+        ],
+        [
+          75,
+          110
+        ],
+        [
+          85,
+          131
+        ],
+        [
+          108,
+          158
+        ],
+        [
+          134,
+          184
+        ],
+        [
+          92,
+          184
+        ],
+        [
+          73,
+          155
+        ],
+        [
+          60,
+          125
+        ],
+        [
+          55,
+          102
+        ],
+        [
+          56,
+          85
+        ]
+      ],
+      "allowed_direction": [
+        [
+          68,
+          107
+        ],
+        [
+          99,
+          157
+        ]
+      ],
+      "traffic_flow": "inbound",
+      "direction_reviewed": false
+    },
+    {
+      "lane_id": "retour_2",
+      "polygon": [
+        [
+          78,
+          70
+        ],
+        [
+          87,
+          70
+        ],
+        [
+          85,
+          88
+        ],
+        [
+          91,
+          108
+        ],
+        [
+          105,
+          128
+        ],
+        [
+          134,
+          154
+        ],
+        [
+          169,
+          184
+        ],
+        [
+          139,
+          184
+        ],
+        [
+          113,
+          156
+        ],
+        [
+          89,
+          129
+        ],
+        [
+          79,
+          108
+        ],
+        [
+          75,
+          88
+        ]
+      ],
+      "allowed_direction": [
+        [
+          88,
+          108
+        ],
+        [
+          133,
+          163
+        ]
+      ],
+      "traffic_flow": "inbound",
+      "direction_reviewed": false
+    },
+    {
+      "lane_id": "depart_1",
+      "polygon": [
+        [
+          115,
+          67
+        ],
+        [
+          120,
+          67
+        ],
+        [
+          117,
+          84
+        ],
+        [
+          126,
+          105
+        ],
+        [
+          153,
+          130
+        ],
+        [
+          191,
+          155
+        ],
+        [
+          243,
+          184
+        ],
+        [
+          201,
+          184
+        ],
+        [
+          163,
+          155
+        ],
+        [
+          132,
+          129
+        ],
+        [
+          112,
+          106
+        ],
+        [
+          105,
+          84
+        ]
+      ],
+      "allowed_direction": [
+        [
+          198,
+          168
+        ],
+        [
+          128,
+          111
+        ]
+      ],
+      "traffic_flow": "outbound",
+      "direction_reviewed": false
+    },
+    {
+      "lane_id": "depart_2",
+      "polygon": [
+        [
+          123,
+          67
+        ],
+        [
+          129,
+          66
+        ],
+        [
+          133,
+          84
+        ],
+        [
+          150,
+          104
+        ],
+        [
+          187,
+          130
+        ],
+        [
+          239,
+          156
+        ],
+        [
+          299,
+          184
+        ],
+        [
+          251,
+          184
+        ],
+        [
+          199,
+          154
+        ],
+        [
+          160,
+          129
+        ],
+        [
+          133,
+          104
+        ],
+        [
+          121,
+          83
+        ]
+      ],
+      "allowed_direction": [
+        [
+          249,
+          168
+        ],
+        [
+          159,
+          114
+        ]
+      ],
+      "traffic_flow": "outbound",
+      "direction_reviewed": false
+    }
+  ],
+  "notes": [
+    "Quatre segments de voies courbes, partie médiane seulement. Aucun feu ni ligne d’arrêt visible. Flèches approximatives : M3 devra tenir compte de la courbure ; marquages peu nets.",
+    "Sens proposés, non validés. Aucune règle de contresens activée."
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "red_light_01": {
+    "source_frames_checked": 83,
+    "before": {
+      "tracks": 39,
+      "observations": 812,
+      "changes_between_known_classes": 35,
+      "car_truck_changes": 32,
+      "observations_with_unknown_class": 0
+    },
+    "after": {
+      "tracks": 39,
+      "observations": 812,
+      "changes_between_known_classes": 3,
+      "car_truck_changes": 3,
+      "observations_with_unknown_class": 174
+    }
+  },
+  "trafic": {
+    "source_frames_checked": 60,
+    "before": {
+      "tracks": 16,
+      "observations": 410,
+      "changes_between_known_classes": 8,
+      "car_truck_changes": 0,
+      "observations_with_unknown_class": 0
+    },
+    "after": {
+      "tracks": 16,
+      "observations": 410,
+      "changes_between_known_classes": 0,
+      "car_truck_changes": 0,
+      "observations_with_unknown_class": 62
+    }
+  },
+  "wrong_way_01_targeted": {
+    "source_frames_checked": 180,
+    "before": {
+      "tracks": 13,
+      "observations": 300,
+      "changes_between_known_classes": 14,
+      "car_truck_changes": 8,
+      "observations_with_unknown_class": 0
+    },
+    "after": {
+      "tracks": 13,
+      "observations": 300,
+      "changes_between_known_classes": 0,
+      "car_truck_changes": 0,
+      "observations_with_unknown_class": 64
+    },
+    "target_event": {
+      "source_frame_id": 91,
+      "track_id": 8,
+      "class_name": "unknown",
+      "class_status": "uncertain",
+      "raw_class_name": "bus",
+      "confidence": 0.18167202174663544
+    }
+  }
+}

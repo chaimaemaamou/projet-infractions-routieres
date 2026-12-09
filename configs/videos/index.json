@@ -1,0 +1,65 @@
+{
+  "schema_version": "dataset-config-1.0",
+  "videos": [
+    {
+      "video_id": "red_light_01",
+      "source": "dataset/red_light/videos/red_light_01.mp4",
+      "source_sha256": "100a49369dd642c5c460eda0354ab2ca85c0975de104322f69f76e29c7eefe90",
+      "camera_id": "camera_red_light_01",
+      "lanes": "configs/videos/red_light_01.lanes.json",
+      "scene": "configs/videos/red_light_01.scene.json",
+      "status": "provisional",
+      "notes": "5 voies partielles. Même cadrage vérifié visuellement sur quatre instants de chaque clip ; empreinte propre à chaque vidéo. Carrefour et voies de virage exclus. Feu et ligne provisoires pour voie_3 seulement."
+    },
+    {
+      "video_id": "red_light_02",
+      "source": "dataset/red_light/videos/red_light_02.mp4",
+      "source_sha256": "96e53a5c673ca592bfd6828b87a3c45fb6e49714bfc05ad351c85b6a79428b3a",
+      "camera_id": "camera_red_light_02",
+      "lanes": "configs/videos/red_light_02.lanes.json",
+      "scene": "configs/videos/red_light_02.scene.json",
+      "status": "provisional",
+      "notes": "5 voies partielles. Même cadrage vérifié visuellement sur quatre instants de chaque clip ; empreinte propre à chaque vidéo. Carrefour et voies de virage exclus. Feu et ligne provisoires pour voie_3 seulement."
+    },
+    {
+      "video_id": "red_light_03",
+      "source": "dataset/red_light/videos/red_light_03.mp4",
+      "source_sha256": "ac131a355aeeb2493c170d1497ab172f0548786d1cda08e05236f4a5fe4fae82",
+      "camera_id": "camera_red_light_03",
+      "lanes": "configs/videos/red_light_03.lanes.json",
+      "scene": "configs/videos/red_light_03.scene.json",
+      "status": "provisional",
+      "notes": "Deux segments de voies sur la chaussée en haut à droite uniquement ; carrefour, stationnement et avant-plan exclus. Feu observé ; ligne d’arrêt non identifiable avec certitude."
+    },
+    {
+      "video_id": "wrong_way_01",
+      "source": "dataset/wrong_way/videos/wrong_way_01.mp4",
+      "source_sha256": "784058550dfd9278789ee24a0222c533b50322525032b6a7e577f945a26a651f",
+      "camera_id": "camera_wrong_way_01",
+      "lanes": "configs/videos/wrong_way_01.lanes.json",
+      "scene": null,
+      "status": "provisional",
+      "notes": "Quatre segments de voies diurnes, hors horizon et bandes de texte du bas. Pas de feu ni ligne d’arrêt visible. Incrustations existantes dans la vidéo source : ne pas les présenter comme résultats M2."
+    },
+    {
+      "video_id": "wrong_way_02",
+      "source": "dataset/wrong_way/videos/wrong_way_02.mp4",
+      "source_sha256": "b94ca1e81f437c3c98ee50b78066fb378cc7c8e65440aa18f36e90a42e1bbd39",
+      "camera_id": "camera_wrong_way_02",
+      "lanes": "configs/videos/wrong_way_02.lanes.json",
+      "scene": null,
+      "status": "provisional",
+      "notes": "Quatre segments de voies courbes, partie médiane seulement. Aucun feu ni ligne d’arrêt visible. Flèches approximatives : M3 devra tenir compte de la courbure ; marquages peu nets."
+    },
+    {
+      "video_id": "wrong_way_03",
+      "source": "dataset/wrong_way/videos/wrong_way_03.mp4",
+      "source_sha256": "b4baa6053d4ce12c7d36f997125d1067089c8903c11eb8a977b43193c7f57800",
+      "camera_id": "camera_wrong_way_03",
+      "lanes": null,
+      "scene": null,
+      "status": "unavailable",
+      "notes": "Nuit, éblouissement et marquages illisibles : voies, sens et lignes non configurables de façon fiable. Détection de véhicules seule ; aucune attribution ni règle. Les rectangles et textes déjà incrustés appartiennent à la vidéo source."
+    }
+  ]
+}

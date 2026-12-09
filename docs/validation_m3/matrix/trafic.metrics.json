@@ -1,0 +1,115 @@
+{
+  "scene_id": "trafic",
+  "source": "trafic.mp4",
+  "camera_id": "camera_01",
+  "frames_processed": 60,
+  "source_frames": 100,
+  "source_fps": 50.0,
+  "source_width": 854,
+  "source_height": 480,
+  "duration_seconds": 2.0,
+  "last_video_timestamp_ms": 1980.0,
+  "cuts": [],
+  "alerts": {},
+  "detections_by_class": {
+    "car": 363,
+    "bus": 54,
+    "truck": 36
+  },
+  "tracks_by_class": {
+    "car": 339,
+    "bus": 51,
+    "truck": 20
+  },
+  "unique_track_ids": 16,
+  "light_states": {},
+  "settings": {
+    "model": "yolo26n.pt",
+    "confidence": 0.25,
+    "image_size": 640,
+    "max_fps": 30,
+    "tracking_profile": "standard",
+    "cpu_threads": 4,
+    "detection_rois": null,
+    "roi_image_size": null,
+    "headless": true
+  },
+  "elapsed_seconds": 16.898,
+  "processing_fps": 3.551,
+  "peak_rss_mib": 439.0,
+  "mean_cpu_percent": 421.28,
+  "stage_ms": {
+    "acquisition": {
+      "samples": 61,
+      "mean": 5.528,
+      "median": 5.283,
+      "p95": 7.275
+    },
+    "scene_continuity": {
+      "samples": 60,
+      "mean": 3.387,
+      "median": 3.584,
+      "p95": 3.985
+    },
+    "preprocessing": {
+      "samples": 60,
+      "mean": 7.799,
+      "median": 8.144,
+      "p95": 9.211
+    },
+    "yolo": {
+      "samples": 60,
+      "mean": 249.822,
+      "median": 134.597,
+      "p95": 249.567
+    },
+    "bytetrack": {
+      "samples": 60,
+      "mean": 2.22,
+      "median": 1.956,
+      "p95": 4.026
+    },
+    "lights": {
+      "samples": 60,
+      "mean": 0.003,
+      "median": 0.002,
+      "p95": 0.005
+    },
+    "rules": {
+      "samples": 60,
+      "mean": 0.002,
+      "median": 0.002,
+      "p95": 0.004
+    },
+    "result_writing": {
+      "samples": 60,
+      "mean": 0.293,
+      "median": 0.29,
+      "p95": 0.454
+    },
+    "annotation": {
+      "samples": 60,
+      "mean": 3.751,
+      "median": 1.996,
+      "p95": 3.474
+    },
+    "video_writing": {
+      "samples": 60,
+      "mean": 6.867,
+      "median": 6.514,
+      "p95": 9.448
+    },
+    "snapshot_writing": {
+      "samples": 1,
+      "mean": 28.584,
+      "median": 28.584,
+      "p95": 28.584
+    },
+    "frame_processing": {
+      "samples": 60,
+      "mean": 275.323,
+      "median": 158.295,
+      "p95": 272.788
+    }
+  }
+}
