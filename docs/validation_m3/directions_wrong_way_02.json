@@ -1,0 +1,53 @@
+{
+  "schema_version": "m3-direction-proposals-1.0",
+  "scene_id": "wrong_way_02",
+  "source_sha256": "b94ca1e81f437c3c98ee50b78066fb378cc7c8e65440aa18f36e90a42e1bbd39",
+  "observations_in_a_lane": 880,
+  "ambiguous_observations": 0,
+  "proposals": [
+    {
+      "lane_id": "retour_1",
+      "independent_track_ids": 7,
+      "status": "review_required",
+      "direction_reviewed": false,
+      "direction_agreement": 1.0,
+      "suggested_direction": [
+        0.5560720441026503,
+        0.8311340937342783
+      ],
+      "anchor_xy": [
+        100.0,
+        156.5
+      ],
+      "agreement_with_m2": 0.9993995222213776
+    },
+    {
+      "lane_id": "retour_2",
+      "independent_track_ids": 6,
+      "status": "review_required",
+      "direction_reviewed": false,
+      "direction_agreement": 1.0,
+      "suggested_direction": [
+        0.6563274894108432,
+        0.7544761272854559
+      ],
+      "anchor_xy": [
+        113.5,
+        145.25
+      ],
+      "agreement_with_m2": 0.9995436748668518
+    },
+    {
+      "lane_id": "depart_1",
+      "independent_track_ids": 1,
+      "status": "insufficient_support",
+      "direction_reviewed": false
+    },
+    {
+      "lane_id": "depart_2",
+      "independent_track_ids": 0,
+      "status": "insufficient_support",
+      "direction_reviewed": false
+    }
+  ]
+}

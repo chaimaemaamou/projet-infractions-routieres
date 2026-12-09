@@ -1,0 +1,95 @@
+{
+  "schema_version": "lanes-1.0",
+  "camera_id": "camera_red_light_03",
+  "view_id": "red_light_03",
+  "image_size": [
+    1280,
+    720
+  ],
+  "reference_source": "dataset/red_light/videos/red_light_03.mp4",
+  "reference_source_sha256": "ac131a355aeeb2493c170d1497ab172f0548786d1cda08e05236f4a5fe4fae82",
+  "lanes": [
+    {
+      "lane_id": "approche_1",
+      "polygon": [
+        [
+          890,
+          493
+        ],
+        [
+          1010,
+          442
+        ],
+        [
+          1135,
+          407
+        ],
+        [
+          1166,
+          408
+        ],
+        [
+          1102,
+          452
+        ],
+        [
+          1010,
+          493
+        ]
+      ],
+      "allowed_direction": [
+        [
+          1080,
+          448
+        ],
+        [
+          955,
+          482
+        ]
+      ],
+      "traffic_flow": "inbound",
+      "direction_reviewed": false
+    },
+    {
+      "lane_id": "depart_1",
+      "polygon": [
+        [
+          1028,
+          494
+        ],
+        [
+          1116,
+          455
+        ],
+        [
+          1182,
+          410
+        ],
+        [
+          1232,
+          412
+        ],
+        [
+          1174,
+          490
+        ]
+      ],
+      "allowed_direction": [
+        [
+          1090,
+          481
+        ],
+        [
+          1175,
+          432
+        ]
+      ],
+      "traffic_flow": "outbound",
+      "direction_reviewed": false
+    }
+  ],
+  "notes": [
+    "Deux segments de voies sur la chaussée en haut à droite uniquement ; carrefour, stationnement et avant-plan exclus. Feu observé ; ligne d’arrêt non identifiable avec certitude.",
+    "Sens proposés, non validés. Aucune règle de contresens activée."
+  ]
+}

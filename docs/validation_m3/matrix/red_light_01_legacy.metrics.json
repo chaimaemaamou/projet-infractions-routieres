@@ -1,0 +1,119 @@
+{
+  "scene_id": "red_light_01",
+  "source": "dataset/red_light/videos/red_light_01.mp4",
+  "camera_id": "camera_01",
+  "frames_processed": 83,
+  "source_frames": 251,
+  "source_fps": 30.0,
+  "source_width": 1280,
+  "source_height": 720,
+  "duration_seconds": 8.366666666666667,
+  "last_video_timestamp_ms": 8266.666666666666,
+  "cuts": [],
+  "alerts": {
+    "red_light": 1
+  },
+  "detections_by_class": {
+    "car": 777,
+    "truck": 125,
+    "motorcycle": 35,
+    "bus": 1
+  },
+  "tracks_by_class": {
+    "car": 674,
+    "truck": 109,
+    "motorcycle": 29
+  },
+  "unique_track_ids": 39,
+  "light_states": {
+    "Feu A": {
+      "unknown": 2,
+      "red": 81
+    },
+    "Feu B": {
+      "unknown": 2,
+      "red": 81
+    }
+  },
+  "settings": {
+    "model": "yolo26n.pt",
+    "confidence": 0.25,
+    "image_size": 640,
+    "max_fps": 10,
+    "tracking_profile": "standard",
+    "cpu_threads": 4,
+    "headless": true
+  },
+  "elapsed_seconds": 16.233,
+  "processing_fps": 5.113,
+  "peak_rss_mib": 490.84,
+  "mean_cpu_percent": 548.65,
+  "stage_ms": {
+    "acquisition": {
+      "samples": 84,
+      "mean": 15.782,
+      "median": 15.522,
+      "p95": 19.435
+    },
+    "scene_continuity": {
+      "samples": 83,
+      "mean": 2.868,
+      "median": 3.02,
+      "p95": 3.321
+    },
+    "preprocessing": {
+      "samples": 83,
+      "mean": 0.996,
+      "median": 1.034,
+      "p95": 1.22
+    },
+    "yolo": {
+      "samples": 83,
+      "mean": 166.186,
+      "median": 117.818,
+      "p95": 231.524
+    },
+    "bytetrack": {
+      "samples": 83,
+      "mean": 3.209,
+      "median": 2.734,
+      "p95": 6.068
+    },
+    "lights": {
+      "samples": 83,
+      "mean": 0.709,
+      "median": 0.253,
+      "p95": 0.503
+    },
+    "rules": {
+      "samples": 83,
+      "mean": 1.62,
+      "median": 0.189,
+      "p95": 0.377
+    },
+    "result_writing": {
+      "samples": 83,
+      "mean": 0.438,
+      "median": 0.408,
+      "p95": 0.683
+    },
+    "annotation": {
+      "samples": 2,
+      "mean": 35.279,
+      "median": 35.279,
+      "p95": 63.886
+    },
+    "snapshot_writing": {
+      "samples": 2,
+      "mean": 61.405,
+      "median": 61.405,
+      "p95": 63.382
+    },
+    "frame_processing": {
+      "samples": 83,
+      "mean": 178.984,
+      "median": 128.707,
+      "p95": 239.585
+    }
+  }
+}

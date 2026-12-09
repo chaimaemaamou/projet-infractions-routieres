@@ -6,6 +6,10 @@ __pycache__/
 datasets/
 dataset/
 video/
+datasets_download/
+videos_test/
+videos_reconstituees/
+/trafic.mp4
 output/
 *.zip
 *.tar.gz

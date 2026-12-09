@@ -1,0 +1,40 @@
+{
+    "scene_id": "red_light_02",
+    "camera_id": "camera_red_light_02",
+    "resolution": {
+        "width": 1280,
+        "height": 720
+    },
+    "detection": {
+        "confidence": 0.25,
+        "image_size": 640,
+        "max_fps": 10,
+        "tracking_profile": "standard"
+    },
+    "wrong_way": {
+        "enabled": false
+    },
+    "red_light": {
+        "enabled": true,
+        "min_displacement": 3,
+        "lights": {
+            "signal_right": [894, 50, 912, 94]
+        },
+        "lanes": [
+            {
+                "id": "voie_3",
+                "polygon": [
+                    [785, 719],
+                    [1074, 467],
+                    [1279, 485],
+                    [1279, 719]
+                ],
+                "stop_line": [
+                    [1070, 459],
+                    [1278, 478]
+                ],
+                "light_id": "signal_right"
+            }
+        ]
+    }
+}

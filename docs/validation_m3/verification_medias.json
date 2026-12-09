@@ -1,0 +1,363 @@
+{
+  "demo_6_videos": {
+    "source": "datasets_download\\videos_test\\output\\demo_6_videos.mp4",
+    "frames_processed": 1483,
+    "source_frames": 8902,
+    "source_width": 1280,
+    "source_height": 720,
+    "source_fps": 30.00013164234355,
+    "duration_seconds": 296.73203125,
+    "alerts": 0,
+    "unique_track_ids": 199,
+    "cuts": [
+      {
+        "video_timestamp_ms": 121998.69791666667,
+        "source_frame_id": 3660,
+        "reason": "visual_cut",
+        "score": {
+          "pixel_difference": 0.27181542755991284,
+          "color_distance": 0.7676793374848896
+        }
+      }
+    ],
+    "annotated_media": null
+  },
+  "nouvelle_video": {
+    "source": "videos_test\\nouvelle_video.mp4",
+    "frames_processed": 1643,
+    "source_frames": 3288,
+    "source_width": 816,
+    "source_height": 464,
+    "source_fps": 30.00638822133666,
+    "duration_seconds": 109.57666666666667,
+    "alerts": 0,
+    "unique_track_ids": 33,
+    "cuts": [],
+    "annotated_media": null
+  },
+  "red_light_01": {
+    "source": "datasets_download\\videos_test\\dataset\\red_light\\videos\\red_light_01.mp4",
+    "frames_processed": 83,
+    "source_frames": 251,
+    "source_width": 1280,
+    "source_height": 720,
+    "source_fps": 30.0,
+    "duration_seconds": 8.366666666666667,
+    "alerts": 1,
+    "unique_track_ids": 39,
+    "cuts": [],
+    "annotated_media": {
+      "opened": true,
+      "size": [
+        1280,
+        720
+      ],
+      "fps": 10.0,
+      "frames": 83,
+      "decoded_sample": [
+        0,
+        41,
+        82
+      ]
+    }
+  },
+  "red_light_01_legacy": {
+    "source": "datasets_download\\videos_test\\dataset\\red_light\\videos\\red_light_01.mp4",
+    "frames_processed": 83,
+    "source_frames": 251,
+    "source_width": 1280,
+    "source_height": 720,
+    "source_fps": 30.0,
+    "duration_seconds": 8.366666666666667,
+    "alerts": 1,
+    "unique_track_ids": 39,
+    "cuts": [],
+    "annotated_media": null
+  },
+  "red_light_01_raw": {
+    "source": "datasets_download\\videos_test\\dataset\\red_light\\videos\\red_light_01.mp4",
+    "frames_processed": 83,
+    "source_frames": 251,
+    "source_width": 1280,
+    "source_height": 720,
+    "source_fps": 30.0,
+    "duration_seconds": 8.366666666666667,
+    "alerts": 0,
+    "unique_track_ids": 39,
+    "cuts": [],
+    "annotated_media": null
+  },
+  "red_light_01_safe": {
+    "source": "datasets_download\\videos_test\\dataset\\red_light\\videos\\red_light_01.mp4",
+    "frames_processed": 83,
+    "source_frames": 251,
+    "source_width": 1280,
+    "source_height": 720,
+    "source_fps": 30.0,
+    "duration_seconds": 8.366666666666667,
+    "alerts": 0,
+    "unique_track_ids": 39,
+    "cuts": [],
+    "annotated_media": null
+  },
+  "red_light_02": {
+    "source": "datasets_download\\videos_test\\dataset\\red_light\\videos\\red_light_02.mp4",
+    "frames_processed": 178,
+    "source_frames": 536,
+    "source_width": 1280,
+    "source_height": 720,
+    "source_fps": 30.0,
+    "duration_seconds": 17.866666666666667,
+    "alerts": 0,
+    "unique_track_ids": 36,
+    "cuts": [],
+    "annotated_media": {
+      "opened": true,
+      "size": [
+        1280,
+        720
+      ],
+      "fps": 10.0,
+      "frames": 178,
+      "decoded_sample": [
+        0,
+        89,
+        177
+      ]
+    }
+  },
+  "red_light_02_legacy": {
+    "source": "datasets_download\\videos_test\\dataset\\red_light\\videos\\red_light_02.mp4",
+    "frames_processed": 178,
+    "source_frames": 536,
+    "source_width": 1280,
+    "source_height": 720,
+    "source_fps": 30.0,
+    "duration_seconds": 17.866666666666667,
+    "alerts": 0,
+    "unique_track_ids": 36,
+    "cuts": [],
+    "annotated_media": null
+  },
+  "red_light_03": {
+    "source": "datasets_download\\videos_test\\dataset\\red_light\\videos\\red_light_03.mp4",
+    "frames_processed": 956,
+    "source_frames": 2869,
+    "source_width": 1280,
+    "source_height": 720,
+    "source_fps": 30.0,
+    "duration_seconds": 95.63333333333334,
+    "alerts": 0,
+    "unique_track_ids": 122,
+    "cuts": [],
+    "annotated_media": null
+  },
+  "test_video": {
+    "source": "projet_M3_integre\\video\\test_video.avi",
+    "frames_processed": 200,
+    "source_frames": 200,
+    "source_width": 640,
+    "source_height": 480,
+    "source_fps": 20.0,
+    "duration_seconds": 10.0,
+    "alerts": 0,
+    "unique_track_ids": 0,
+    "cuts": [],
+    "annotated_media": null
+  },
+  "trafic": {
+    "source": "trafic.mp4",
+    "frames_processed": 60,
+    "source_frames": 100,
+    "source_width": 854,
+    "source_height": 480,
+    "source_fps": 50.0,
+    "duration_seconds": 2.0,
+    "alerts": 0,
+    "unique_track_ids": 16,
+    "cuts": [],
+    "annotated_media": {
+      "opened": true,
+      "size": [
+        854,
+        480
+      ],
+      "fps": 30.0,
+      "frames": 60,
+      "decoded_sample": [
+        0,
+        30,
+        59
+      ]
+    }
+  },
+  "wrong_way_01": {
+    "source": "datasets_download\\videos_test\\dataset\\wrong_way\\videos\\wrong_way_01.mp4",
+    "frames_processed": 874,
+    "source_frames": 874,
+    "source_width": 360,
+    "source_height": 240,
+    "source_fps": 15.0,
+    "duration_seconds": 58.266666666666666,
+    "alerts": 0,
+    "unique_track_ids": 84,
+    "cuts": [],
+    "annotated_media": {
+      "opened": true,
+      "size": [
+        360,
+        240
+      ],
+      "fps": 15.0,
+      "frames": 874,
+      "decoded_sample": [
+        0,
+        437,
+        873
+      ]
+    }
+  },
+  "wrong_way_01_legacy": {
+    "source": "datasets_download\\videos_test\\dataset\\wrong_way\\videos\\wrong_way_01.mp4",
+    "frames_processed": 874,
+    "source_frames": 874,
+    "source_width": 360,
+    "source_height": 240,
+    "source_fps": 15.0,
+    "duration_seconds": 58.266666666666666,
+    "alerts": 0,
+    "unique_track_ids": 84,
+    "cuts": [],
+    "annotated_media": {
+      "opened": true,
+      "size": [
+        360,
+        240
+      ],
+      "fps": 15.0,
+      "frames": 874,
+      "decoded_sample": [
+        0,
+        437,
+        873
+      ]
+    }
+  },
+  "wrong_way_01_targeted": {
+    "source": "datasets_download\\videos_test\\dataset\\wrong_way\\videos\\wrong_way_01.mp4",
+    "frames_processed": 180,
+    "source_frames": 874,
+    "source_width": 360,
+    "source_height": 240,
+    "source_fps": 15.0,
+    "duration_seconds": 58.266666666666666,
+    "alerts": 1,
+    "unique_track_ids": 13,
+    "cuts": [],
+    "annotated_media": {
+      "opened": true,
+      "size": [
+        360,
+        240
+      ],
+      "fps": 15.0,
+      "frames": 180,
+      "decoded_sample": [
+        0,
+        90,
+        179
+      ]
+    }
+  },
+  "wrong_way_02": {
+    "source": "datasets_download\\videos_test\\dataset\\wrong_way\\videos\\wrong_way_02.mp4",
+    "frames_processed": 880,
+    "source_frames": 880,
+    "source_width": 360,
+    "source_height": 240,
+    "source_fps": 15.0,
+    "duration_seconds": 58.666666666666664,
+    "alerts": 0,
+    "unique_track_ids": 62,
+    "cuts": [],
+    "annotated_media": {
+      "opened": true,
+      "size": [
+        360,
+        240
+      ],
+      "fps": 15.0,
+      "frames": 880,
+      "decoded_sample": [
+        0,
+        440,
+        879
+      ]
+    }
+  },
+  "wrong_way_02_legacy": {
+    "source": "datasets_download\\videos_test\\dataset\\wrong_way\\videos\\wrong_way_02.mp4",
+    "frames_processed": 880,
+    "source_frames": 880,
+    "source_width": 360,
+    "source_height": 240,
+    "source_fps": 15.0,
+    "duration_seconds": 58.666666666666664,
+    "alerts": 0,
+    "unique_track_ids": 62,
+    "cuts": [],
+    "annotated_media": {
+      "opened": true,
+      "size": [
+        360,
+        240
+      ],
+      "fps": 15.0,
+      "frames": 880,
+      "decoded_sample": [
+        0,
+        440,
+        879
+      ]
+    }
+  },
+  "wrong_way_03": {
+    "source": "datasets_download\\videos_test\\dataset\\wrong_way\\videos\\wrong_way_03.mp4",
+    "frames_processed": 868,
+    "source_frames": 868,
+    "source_width": 360,
+    "source_height": 240,
+    "source_fps": 15.0,
+    "duration_seconds": 57.86666666666667,
+    "alerts": 0,
+    "unique_track_ids": 0,
+    "cuts": [],
+    "annotated_media": {
+      "opened": true,
+      "size": [
+        360,
+        240
+      ],
+      "fps": 15.0,
+      "frames": 868,
+      "decoded_sample": [
+        0,
+        434,
+        867
+      ]
+    }
+  },
+  "wsd_2": {
+    "source": "videos_reconstituees\\wsd_2.mp4",
+    "frames_processed": 97,
+    "source_frames": 97,
+    "source_width": 1920,
+    "source_height": 1080,
+    "source_fps": 10.0,
+    "duration_seconds": 9.7,
+    "alerts": 0,
+    "unique_track_ids": 32,
+    "cuts": [],
+    "annotated_media": null
+  }
+}

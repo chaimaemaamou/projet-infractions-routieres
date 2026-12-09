@@ -1,0 +1,21 @@
+{
+  "source_sha256": "100a49369dd642c5c460eda0354ab2ca85c0975de104322f69f76e29c7eefe90",
+  "notes": "Révision M3 provisoire après examen des images source 44 à 62. Le bord de voie_1 suit le marquage d'arrêt visible. Le feu central est observé par trois ROI. Son contrôle de voie_1 reste à revérifier. Les autres associations M2 sont conservées.",
+  "polygons": {
+    "voie_1": [[0, 590], [568, 421], [812, 438], [174, 719], [0, 719]]
+  },
+  "additional_associations": [
+    {
+      "lane_id": "voie_1",
+      "signal_id": "signal_center",
+      "stop_line_id": "stop_voie_1",
+      "stop_line": [[568, 422], [812, 440]],
+      "lamp_rois": {
+        "red": [751, 29, 763, 40],
+        "yellow": [749, 43, 762, 56],
+        "green": [747, 58, 760, 72]
+      },
+      "color_settings": {"min_value": 90}
+    }
+  ]
+}

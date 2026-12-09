@@ -1,0 +1,38 @@
+{
+  "reference": "6b74561",
+  "m5_allowed_types": [
+    "red_light",
+    "wrong_way"
+  ],
+  "dashboard_fields": [
+    "camera_id",
+    "confidence",
+    "event_id",
+    "evidence_image",
+    "infraction_type",
+    "schema_version",
+    "timestamp",
+    "track_id"
+  ],
+  "m5_validator_passed": true,
+  "events": [
+    {
+      "schema_version": "1.0",
+      "event_id": "ee094f57-b7db-5807-94ce-54822d30f520",
+      "camera_id": "camera_test",
+      "track_id": 4,
+      "infraction_type": "wrong_way",
+      "timestamp": "2026-12-09T12:00:00.000Z",
+      "confidence": 0.8
+    },
+    {
+      "schema_version": "1.0",
+      "event_id": "b0cc7f7d-8939-5312-b0c6-1b99bfaa611b",
+      "camera_id": "camera_test",
+      "track_id": 4,
+      "infraction_type": "red_light",
+      "timestamp": "2026-12-09T12:00:00.000Z",
+      "confidence": 0.8
+    }
+  ]
+}

@@ -4,41 +4,28 @@ from pathlib import Path
 
 import cv2
 import numpy as np
+from detection.lanes import validate_simple_polygon
 
 
 # ==========================================
 # VALIDATION DES POLYGONES
 # ==========================================
 
-def validate_polygon(polygon, width, height):
-
-    if not isinstance(polygon, list) or len(polygon) < 3:
-        raise ValueError(
-            "Un polygone doit contenir au moins trois points"
-        )
-
-    for point in polygon:
-
-        if not isinstance(point, list) or len(point) != 2:
-            raise ValueError("Point du polygone invalide")
-
+def validate_points(points, width, height, minimum):
+    if not isinstance(points, list) or len(points) < minimum:
+        raise ValueError(f"{minimum} points au minimum")
+    for point in points:
+        if (not isinstance(point, (list, tuple)) or len(point) != 2
+                or any(type(value) not in (int, float) or not math.isfinite(value) for value in point)):
+            raise ValueError("Coordonnées de point invalides")
         x, y = point
-
-        if type(x) is not int or type(y) is not int:
-            raise ValueError("Coordonnees non entieres")
-
         if not (0 <= x < width and 0 <= y < height):
-            raise ValueError(
-                f"Point hors image : {point}"
-            )
+            raise ValueError(f"Point hors image : {point}")
 
-    contour = np.array(
-        polygon,
-        dtype=np.float32
-    )
 
-    if cv2.contourArea(contour) <= 0:
-        raise ValueError("Surface du polygone invalide")
+def validate_polygon(polygon, width, height):
+    validate_points(polygon, width, height, 3)
+    validate_simple_polygon(polygon)
 
 
 # ==========================================
@@ -111,23 +98,8 @@ def validate_stop_line(line, width, height):
     if not isinstance(line, list) or len(line) != 2:
         raise ValueError("Ligne d'arret invalide")
 
-    for point in line:
-
-        if (
-            not isinstance(point, list)
-            or len(point) != 2
-            or any(type(value) is not int for value in point)
-        ):
-            raise ValueError("Point de ligne invalide")
-
-        x, y = point
-
-        if not (0 <= x < width and 0 <= y < height):
-            raise ValueError(
-                f"Ligne d'arret hors image : {point}"
-            )
-
-    if line[0] == line[1]:
+    validate_points(line, width, height, 2)
+    if math.dist(*line) < 1e-6:
         raise ValueError("Ligne d'arret nulle")
 
 
@@ -226,6 +198,15 @@ def validate_wrong_way(wrong_way, width, height):
         validate_direction(
             lane.get("direction")
         )
+        direction_path = lane.get("direction_path")
+        if direction_path is not None:
+            validate_points(direction_path, width, height, 2)
+            contour = np.asarray(lane["polygon"], dtype=np.float32)
+            if any(cv2.pointPolygonTest(contour, tuple(map(float, point)), False) < 0
+                   for point in direction_path):
+                raise ValueError("La trajectoire de référence doit suivre le polygone")
+            if any(math.dist(a, b) < 1e-6 for a, b in zip(direction_path, direction_path[1:])):
+                raise ValueError("Trajectoire de référence avec deux points consécutifs identiques")
 
         displacement = lane.get(
             "min_displacement",
@@ -351,6 +332,9 @@ def validate_red_light(red_light, width, height):
         )
 
         light_id = lane.get("light_id")
+
+        if type(lane.get("enforce_on_red", True)) is not bool:
+            raise ValueError("enforce_on_red doit être un booléen")
 
         if (
             not isinstance(light_id, str)
@@ -493,6 +477,9 @@ def load_scene_config(config_path):
         width,
         height
     )
+
+    if config.get("calibration_status", "legacy_unreviewed") not in ("legacy_unreviewed", "provisional", "reviewed"):
+        raise ValueError("Statut de calibration invalide")
 
     return config
 
