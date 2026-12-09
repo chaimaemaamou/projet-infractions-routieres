@@ -12,7 +12,7 @@ try:
             "event_id": f"TEST{compteur:03d}",
             "camera_id": "CAM01",
             "track_id": compteur,
-            "infraction_type": "line_crossing",
+            "infraction_type": "wrong_way",
             "timestamp": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "confidence": 0.9
         })

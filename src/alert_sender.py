@@ -10,7 +10,7 @@ logging.basicConfig(
     format="%(asctime)s [%(levelname)s] %(message)s"
 )
 
-TYPES_VALIDES = {"line_crossing", "wrong_way", "red_light"}
+TYPES_VALIDES = { "wrong_way", "red_light"}
 CHAMPS_OBLIGATOIRES = {"event_id", "camera_id", "track_id",
                        "infraction_type", "timestamp"}
 

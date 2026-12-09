@@ -1,3 +1,4 @@
+
 import logging
 from datetime import datetime, timezone
 
@@ -6,9 +7,11 @@ from datetime import datetime, timezone
 TYPES_M3 = {
     "red_light": "red_light",
     "wrong_way": "wrong_way",
-    "line_crossing": "line_crossing",
 }
-PREFIXES = {"red_light": "RL", "wrong_way": "WW", "line_crossing": "LC"}
+PREFIXES = {
+    "red_light": "RL",
+    "wrong_way": "WW",
+}
 
 
 def _vers_utc(valeur):
@@ -38,7 +41,7 @@ class AlertAdapter:
 
     def __init__(self, sender, camera_id="CAM01"):
         self.sender = sender
-        self.camera_id = camera_id          # valeur par défaut
+        self.camera_id = camera_id  # valeur par défaut
 
     def convertir(self, infraction, instant=None):
         type_m3 = infraction.get("type")
